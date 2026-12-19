@@ -10,19 +10,14 @@
   <meta name="apple-mobile-web-app-title" content="Sky Manager" />
   <title>Sky Permissionless Manager — cp0x Style PWA</title>
 
-  <!-- Inline SVG App Icon for iOS/Android Home Screen -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b0e14'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='%2310b981' stroke-width='4' opacity='0.5'/%3E%3Cpath d='M64 26L98 46v36L64 102 30 82V46z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M64 64l34-18M64 64v38M64 64L30 46' fill='none' stroke='%233b82f6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b0e14'/%3E%3Cpath d='M64 26L98 46v36L64 102 30 82V46z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M64 64l34-18M64 64v38M64 64L30 46' fill='none' stroke='%233b82f6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <!-- Ethers.js v6 UMD -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js" crossorigin="anonymous"></script>
-  <!-- QRCode.js for crisp scannable QR codes -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
 
   <script>
@@ -50,7 +45,7 @@
       background-color: #0b0e14;
       color: #f1f5f9;
       min-height: 100vh;
-      padding-bottom: calc(5.2rem + env(safe-area-inset-bottom));
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom));
       -webkit-tap-highlight-color: transparent;
     }
     .surface-card {
@@ -58,13 +53,12 @@
       border: 1px solid #1e2738;
     }
     .bottom-nav {
-      background: rgba(11, 14, 20, 0.92);
+      background: rgba(11, 14, 20, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid #1e2738;
       padding-bottom: env(safe-area-inset-bottom);
     }
-    /* Smooth custom scrollbar */
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: #0b0e14; }
     ::-webkit-scrollbar-thumb { background: #263147; border-radius: 999px; }
@@ -72,15 +66,12 @@
 </head>
 <body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Top Security Banner -->
   <div class="bg-emerald-500/10 border-b border-emerald-500/20 px-4 py-2 text-center text-[11px] sm:text-xs text-emerald-300/95">
     <span data-i18n="securityBanner">🔒 100% 本地运行 · 无后台服务器与追踪脚本 · 签名前请务必核对目标合约地址</span>
   </div>
 
-  <!-- App Header -->
   <header class="sticky top-0 z-30 bg-[#0b0e14]/90 backdrop-blur-md border-b border-[#1e2738]">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-[#131823] border border-emerald-500/30 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
@@ -97,13 +88,9 @@
         </div>
       </div>
 
-      <!-- Header Actions -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="install-open-btn" type="button" title="Install App"
           class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[#131823] hover:bg-[#1a2232] text-slate-200 border border-[#1e2738] transition cursor-pointer">
-          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/>
-          </svg>
           <span data-i18n="installBtnShort">安装 App</span>
         </button>
         <button id="lang-toggle-btn" type="button"
@@ -118,15 +105,9 @@
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="max-w-3xl mx-auto px-4 pt-5 space-y-4">
-
-    <!-- Network Warning Bar (Shown if connected and not on Ethereum Mainnet 0x1) -->
     <div id="network-warning" class="hidden surface-card rounded-2xl p-3.5 border-amber-500/40 bg-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="text-xs text-amber-200 flex items-center gap-2">
-        <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-8.4 14.57A1 1 0 002.76 20h18.48a1 1 0 00.87-1.57l-8.4-14.57a1 1 0 00-1.74 0z"/>
-        </svg>
+      <div class="text-xs text-amber-200">
         <span data-i18n="wrongNetworkMsg">当前网络不是以太坊主网 (Chain ID: 1)，请先切换网络。</span>
       </div>
       <button id="switch-mainnet-btn" type="button"
@@ -135,18 +116,10 @@
       </button>
     </div>
 
-    <!-- OKX Mobile Deep-Link Prompt (Shown if no injected provider detected) -->
     <div id="okx-deeplink-card" class="hidden surface-card rounded-2xl p-4 border-blue-500/30 bg-blue-500/5 space-y-3">
-      <div class="flex items-start gap-3">
-        <div class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-          </svg>
-        </div>
-        <div class="text-xs text-slate-300 space-y-1">
-          <p class="font-semibold text-white" data-i18n="noWalletTitle">未检测到欧易钱包插件或 DApp 环境</p>
-          <p data-i18n="noWalletDesc">如果您正在使用手机普通浏览器，可点击下方按钮直接在欧易钱包 (OKX Wallet) App 内打开本页面并自动连接。</p>
-        </div>
+      <div class="text-xs text-slate-300 space-y-1">
+        <p class="font-semibold text-white" data-i18n="noWalletTitle">未检测到欧易钱包插件或 DApp 环境</p>
+        <p data-i18n="noWalletDesc">建议直接在欧易钱包 App 内置浏览器打开本页面，或先在设置/弹窗里走 WalletConnect 扫码。</p>
       </div>
       <a id="okx-deeplink-btn" href="#"
         class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">
@@ -154,9 +127,8 @@
       </a>
     </div>
 
-    <!-- TAB 1: 总览 (Overview) -->
+    <!-- TAB 1: Overview -->
     <section id="view-overview" class="app-view space-y-4">
-      <!-- Wallet Summary Cards -->
       <div class="grid grid-cols-2 gap-3">
         <div class="surface-card rounded-2xl p-4 space-y-1.5">
           <div class="flex items-center justify-between text-xs text-slate-400">
@@ -177,7 +149,6 @@
         </div>
       </div>
 
-      <!-- Account & Quick Actions Card -->
       <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-sm font-semibold text-white" data-i18n="accountOverviewTitle">钱包与仓位概览</h2>
@@ -204,7 +175,6 @@
         </div>
       </div>
 
-      <!-- Mobile Install App Card -->
       <div class="surface-card rounded-2xl p-4 flex items-center justify-between gap-3">
         <div class="text-xs space-y-0.5">
           <p class="font-semibold text-white" data-i18n="pwaCardTitle">安装到手机主屏幕 (PWA)</p>
@@ -217,7 +187,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: 质押/赎回 (Unstake / Redeem) -->
+    <!-- TAB 2: Unstake -->
     <section id="view-unstake" class="app-view hidden space-y-4">
       <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between">
@@ -225,7 +195,6 @@
           <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-lg">18 Decimals</span>
         </div>
 
-        <!-- Mode Selector -->
         <div class="grid grid-cols-2 gap-2 bg-[#0b0e14] p-1 rounded-xl border border-[#1e2738]">
           <button id="mode-lockstake-btn" type="button"
             class="py-2 rounded-lg text-xs font-semibold bg-[#131823] text-emerald-400 border border-[#1e2738] transition cursor-pointer">
@@ -237,7 +206,6 @@
           </button>
         </div>
 
-        <!-- Lockstake Extra Inputs -->
         <div id="lockstake-extra-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2 space-y-1">
             <label class="text-xs text-slate-400" data-i18n="ownerLabel">owner (仓位所有者地址)</label>
@@ -256,7 +224,6 @@
           </div>
         </div>
 
-        <!-- Amount Input with MAX / 全部 -->
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-xs">
             <label class="text-slate-300 font-medium" data-i18n="amountLabel">赎回数量 (SKY)</label>
@@ -275,7 +242,6 @@
           </div>
         </div>
 
-        <!-- Action Preview Button -->
         <button id="btn-preview-unstake" type="button"
           class="w-full py-3 px-4 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#05110d] shadow-lg shadow-emerald-500/20 transition active:scale-[0.98] cursor-pointer">
           <span data-i18n="previewUnstakeBtn">预览交易并签名赎回</span>
@@ -283,14 +249,13 @@
       </div>
     </section>
 
-    <!-- TAB 3: 奖励 (Rewards) -->
+    <!-- TAB 3: Rewards -->
     <section id="view-rewards" class="app-view hidden space-y-4">
       <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
         <h2 class="text-sm sm:text-base font-bold text-white" data-i18n="rewardsTitle">领取质押奖励 / 一键退出</h2>
         <p class="text-xs text-slate-400 leading-relaxed" data-i18n="rewardsDesc">
           直接调用您当前配置的目标质押合约。如果您质押在标准 StakingRewards 池中，可直接点击下方按钮领取奖励或一次性退出全部本金与奖励。
         </p>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <button id="btn-preview-reward" type="button"
             class="py-3.5 px-4 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-500/20 transition active:scale-[0.98] cursor-pointer">
@@ -304,12 +269,12 @@
       </div>
     </section>
 
-    <!-- TAB 4: 合约设置 (Settings) -->
+    <!-- TAB 4: Settings -->
     <section id="view-settings" class="app-view hidden space-y-4">
       <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
         <h2 class="text-sm sm:text-base font-bold text-white" data-i18n="settingsTitle">智能合约地址配置</h2>
         <p class="text-xs text-slate-400 leading-relaxed" data-i18n="settingsDesc">
-          提示：您可以直接从 Etherscan 中找到您当初质押 SKY 的那笔交易，复制 <code>To:</code> 旁边的实际合约地址粘贴到下方，确保同时兼容 Lockstake Engine 与各类 Staking Rewards 合约。
+          提示：您可以直接从 Etherscan 中找到您当初质押 SKY 的那笔交易，复制 To: 旁边的实际合约地址粘贴到下方。
         </p>
 
         <div class="space-y-1.5">
@@ -326,9 +291,9 @@
 
         <div class="space-y-1.5 pt-2 border-t border-[#1e2738]">
           <label class="text-xs font-medium text-slate-300" data-i18n="wcProjectIdLabel">WalletConnect Project ID (用于扫码中继连接)</label>
-          <input id="cfg-wc-project-id" type="text" placeholder="输入 Reown / WalletConnect Project ID (可选)"
+          <input id="cfg-wc-project-id" type="text" value="84f50a30058b9cf65a8363bd1cbace99"
             class="w-full bg-[#0b0e14] border border-[#1e2738] focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white outline-none transition" />
-          <p class="text-[11px] text-slate-400" data-i18n="wcProjectIdHint">填写您从 cloud.reown.com 免费获取的 Project ID 以启用实时 WalletConnect v2 扫码配对；未填写时将生成演示配对二维码并支持插件/App 唤起。</p>
+          <p class="text-[11px] text-slate-400" data-i18n="wcProjectIdHint">已预填你的 Reown/WalletConnect Project ID；修改后会保存到本地浏览器存储。</p>
         </div>
 
         <div class="flex flex-wrap gap-2 pt-1">
@@ -343,7 +308,36 @@
         </div>
       </div>
     </section>
-  <!-- OKX Wallet QR Code Connect Modal -->
+
+    <!-- Transaction Log Card -->
+    <section class="surface-card rounded-2xl p-4 space-y-2">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xs font-semibold text-slate-300" data-i18n="txLogTitle">交易状态追踪</h3>
+        <button id="btn-clear-logs" type="button" class="text-[11px] text-slate-400 hover:text-white cursor-pointer" data-i18n="clearBtn">清空</button>
+      </div>
+      <div id="tx-logs" class="bg-[#0b0e14] border border-[#1e2738] rounded-xl p-3 h-28 overflow-y-auto text-[11px] font-mono space-y-1"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav fixed bottom-0 inset-x-0 z-30">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 py-2 text-[11px]">
+      <button type="button" data-tab="overview" class="bottom-tab-btn flex flex-col items-center gap-0.5 text-emerald-400 cursor-pointer">
+        <span data-i18n="navOverview">总览</span>
+      </button>
+      <button type="button" data-tab="unstake" class="bottom-tab-btn flex flex-col items-center gap-0.5 text-slate-400 cursor-pointer">
+        <span data-i18n="navUnstake">质押/赎回</span>
+      </button>
+      <button type="button" data-tab="rewards" class="bottom-tab-btn flex flex-col items-center gap-0.5 text-slate-400 cursor-pointer">
+        <span data-i18n="navRewards">奖励</span>
+      </button>
+      <button type="button" data-tab="settings" class="bottom-tab-btn flex flex-col items-center gap-0.5 text-slate-400 cursor-pointer">
+        <span data-i18n="navSettings">合约设置</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- QR Modal -->
   <div id="qr-connect-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="surface-card w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl p-5 space-y-4 border-t sm:border border-[#263147]">
       <div class="flex items-center justify-between">
@@ -353,22 +347,17 @@
         </div>
         <button id="close-qr-btn" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer">✕</button>
       </div>
-
       <p class="text-xs text-slate-300 leading-relaxed text-center" data-i18n="qrInstructions">
         打开欧易 App (OKX) → 首页右上角扫一扫 → 扫描下方二维码确认连接
       </p>
-
-      <!-- QR Code Container -->
       <div class="flex flex-col items-center justify-center gap-2.5">
         <div class="bg-white p-3 rounded-2xl shadow-lg shadow-black/40">
           <div id="qr-code-box" class="w-[200px] h-[200px] flex items-center justify-center"></div>
         </div>
-        <div id="qr-status-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+        <div id="qr-status-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-center">
           等待扫码配对...
         </div>
       </div>
-
-      <!-- Primary QR Actions -->
       <div class="grid grid-cols-2 gap-2.5">
         <button id="btn-copy-uri" type="button"
           class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-[#1a2232] hover:bg-[#232e44] text-slate-200 border border-[#2a364e] transition cursor-pointer">
@@ -379,8 +368,6 @@
           <span data-i18n="refreshQrBtn">刷新二维码</span>
         </button>
       </div>
-
-      <!-- Secondary Fallback: Extension / OKX App Deep Link -->
       <div class="pt-2 border-t border-[#1e2738]">
         <button id="btn-fallback-connect" type="button"
           class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer">
@@ -390,7 +377,7 @@
     </div>
   </div>
 
-  <!-- Transaction Preview Modal (Verify before signing) -->
+  <!-- TX Preview Modal -->
   <div id="tx-preview-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-4 border-t sm:border border-[#263147]">
       <div class="flex items-center justify-between">
@@ -407,15 +394,13 @@
       </div>
       <p class="text-[11px] text-amber-300/90" data-i18n="txPreviewWarn">请核对以上合约地址与参数无误后再点击确认，交易将唤起您的欧易钱包签名。</p>
       <div class="grid grid-cols-2 gap-3">
-        <button id="cancel-preview-btn" type="button"
-          class="py-2.5 rounded-xl text-sm font-medium bg-[#1a2232] hover:bg-[#232e44] text-slate-200 cursor-pointer" data-i18n="cancelBtn">取消</button>
-        <button id="confirm-send-tx-btn" type="button"
-          class="py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#05110d] cursor-pointer" data-i18n="confirmSignBtn">确认并唤起钱包</button>
+        <button id="cancel-preview-btn" type="button" class="py-2.5 rounded-xl text-sm font-medium bg-[#1a2232] text-slate-200 cursor-pointer" data-i18n="cancelBtn">取消</button>
+        <button id="confirm-send-tx-btn" type="button" class="py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-[#05110d] cursor-pointer" data-i18n="confirmSignBtn">确认并唤起钱包</button>
       </div>
     </div>
   </div>
 
-  <!-- PWA Add-to-Home-Screen Install Guide Modal -->
+  <!-- Install Modal -->
   <div id="install-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-4 border-t sm:border border-[#263147]">
       <div class="flex items-center justify-between">
@@ -425,177 +410,107 @@
       <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
         <div class="bg-[#0b0e14] border border-[#1e2738] rounded-xl p-3 space-y-1">
           <div class="font-semibold text-white">🍎 iOS Safari</div>
-          <p data-i18n="iosInstallSteps">点击底部工具栏的「分享」图标（方框加向上箭头），向下滑动并选择「添加到主屏幕」，即可像原生 App 一样全屏打开。</p>
+          <p data-i18n="iosInstallSteps">点击底部工具栏的「分享」图标，选择「添加到主屏幕」。</p>
         </div>
         <div class="bg-[#0b0e14] border border-[#1e2738] rounded-xl p-3 space-y-1">
           <div class="font-semibold text-white">🤖 Android Chrome</div>
-          <p data-i18n="androidInstallSteps">点击右上角菜单按钮（三个点），选择「安装应用」或「添加到主屏幕」。</p>
+          <p data-i18n="androidInstallSteps">点击右上角菜单，选择「安装应用」或「添加到主屏幕」。</p>
         </div>
       </div>
-      <button id="ok-install-btn" type="button"
-        class="w-full py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#05110d] cursor-pointer" data-i18n="gotItBtn">知道了</button>
+      <button id="ok-install-btn" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-[#05110d] cursor-pointer" data-i18n="gotItBtn">知道了</button>
     </div>
   </div>
 
-  <!-- Application Script -->
-  <script>
+  <script type="module">
+    const DEFAULT_WC_PROJECT_ID = '84f50a30058b9cf65a8363bd1cbace99';
     const DEFAULT_SKY_TOKEN = '0x56072C95FAA701256059aa122697B133aDEd9279';
     const DEFAULT_LOCKSTAKE = '0xCe01C90dE7FD1bcFa39e237FE6D8D9F569e8A6a3';
+    const PUBLIC_RPCS = [
+      'https://ethereum-rpc.publicnode.com',
+      'https://rpc.ankr.com/eth',
+      'https://cloudflare-eth.com'
+    ];
 
     const ERC20_ABI = ['function balanceOf(address owner) view returns (uint256)'];
     const LOCKSTAKE_ABI = ['function free(address owner, uint256 index, address to, uint256 wad)'];
-    const STAKING_ABI = [
-      'function withdraw(uint256 amount)',
-      'function getReward()',
-      'function exit()'
-    ];
+    const STAKING_ABI = ['function withdraw(uint256 amount)', 'function getReward()', 'function exit()'];
 
     const i18n = {
       zh: {
         securityBanner: '🔒 100% 本地运行 · 无后台服务器与追踪脚本 · 签名前请务必核对目标合约地址',
-        notConnected: '未连接钱包',
-        installBtnShort: '安装 App',
-        connectOkx: '连接欧易钱包',
-        wrongNetworkMsg: '当前网络不是以太坊主网 (Chain ID: 1)，请先切换网络。',
-        switchMainnet: '一键切换至以太坊主网',
+        notConnected: '未连接钱包', installBtnShort: '安装 App', connectOkx: '连接欧易钱包',
+        wrongNetworkMsg: '当前网络不是以太坊主网 (Chain ID: 1)，请先切换网络。', switchMainnet: '一键切换至以太坊主网',
         noWalletTitle: '未检测到欧易钱包插件或 DApp 环境',
-        noWalletDesc: '如果您正在使用手机普通浏览器，可点击下方按钮直接在欧易钱包 (OKX Wallet) App 内打开本页面并自动连接。',
-        openInOkxApp: '在欧易钱包 App 中打开 ↗',
-        ethBalanceLabel: 'ETH 余额 (Gas)',
-        skyBalanceLabel: 'SKY 余额',
-        accountOverviewTitle: '钱包与仓位概览',
-        refreshBtn: '刷新余额',
-        connectedAddrLabel: '当前钱包地址：',
-        quickUnstake: '去赎回 SKY →',
-        quickRewards: '领取奖励 →',
-        pwaCardTitle: '安装到手机主屏幕 (PWA)',
-        pwaCardDesc: '支持 iOS Safari 与 Android Chrome，像原生 App 一样全屏打开。',
-        installGuideBtn: '安装指引',
-        unstakeTitle: '赎回 SKY 本金',
-        ownerLabel: 'owner (仓位所有者地址)',
-        indexLabel: 'index (仓位编号)',
-        toLabel: 'to (接收 SKY 的地址)',
-        amountLabel: '赎回数量 (SKY)',
-        walletSkyHint: '钱包余额:',
-        previewUnstakeBtn: '预览交易并签名赎回',
-        rewardsTitle: '领取质押奖励 / 一键退出',
-        rewardsDesc: '直接调用您当前配置的目标质押合约。如果您质押在标准 StakingRewards 池中，可直接点击下方按钮领取奖励或一次性退出全部本金与奖励。',
-        btnGetReward: '领取奖励 (getReward)',
-        btnExit: '一键全部退出 (exit)',
+        noWalletDesc: '建议直接在欧易钱包 App 内置浏览器打开本页面，或使用 WalletConnect v2 扫码配对。',
+        openInOkxApp: '在欧易钱包 App 中打开 ↗', ethBalanceLabel: 'ETH 余额 (Gas)', skyBalanceLabel: 'SKY 余额',
+        accountOverviewTitle: '钱包与仓位概览', refreshBtn: '刷新余额', connectedAddrLabel: '当前钱包地址：',
+        quickUnstake: '去赎回 SKY →', quickRewards: '领取奖励 →', pwaCardTitle: '安装到手机主屏幕 (PWA)',
+        pwaCardDesc: '支持 iOS Safari 与 Android Chrome，像原生 App 一样全屏打开。', installGuideBtn: '安装指引',
+        unstakeTitle: '赎回 SKY 本金', ownerLabel: 'owner (仓位所有者地址)', indexLabel: 'index (仓位编号)',
+        toLabel: 'to (接收 SKY 的地址)', amountLabel: '赎回数量 (SKY)', walletSkyHint: '钱包余额:',
+        previewUnstakeBtn: '预览交易并签名赎回', rewardsTitle: '领取质押奖励 / 一键退出',
+        rewardsDesc: '直接调用您当前配置的目标质押合约，领取奖励或退出全部本金与奖励。',
+        btnGetReward: '领取奖励 (getReward)', btnExit: '一键全部退出 (exit)',
         settingsTitle: '智能合约地址配置',
-        settingsDesc: '提示：您可以直接从 Etherscan 中找到您当初质押 SKY 的那笔交易，复制 To: 旁边的实际合约地址粘贴到下方，确保同时兼容 Lockstake Engine 与各类 Staking Rewards 合约。',
-        skyTokenContractLabel: 'SKY 代币合约 (ERC-20)',
-        stakingContractLabel: '目标质押合约 (Lockstake Engine / Staking Rewards)',
-        wcProjectIdLabel: 'WalletConnect Project ID (用于扫码中继连接)',
-        wcProjectIdHint: '填写您从 cloud.reown.com 免费获取的 Project ID 以启用实时 WalletConnect v2 扫码配对；未填写时将生成演示配对二维码并支持插件/App 唤起。',
-        qrModalTitle: '扫码连接欧易钱包',
-        qrInstructions: '打开欧易 App (OKX) → 首页右上角扫一扫 → 扫描下方二维码确认连接',
-        copyUriBtn: '复制连接链接',
-        refreshQrBtn: '刷新二维码',
-        fallbackConnectBtn: '直接唤起浏览器插件 / 欧易 App',
-        saveSettingsBtn: '保存并应用',
-        resetSettingsBtn: '恢复默认地址',
-        txLogTitle: '交易状态追踪',
-        clearBtn: '清空',
-        navOverview: '总览',
-        navUnstake: '质押/赎回',
-        navRewards: '奖励',
-        navSettings: '合约设置',
-        txPreviewTitle: '交易签名确认预览',
-        txPreviewWarn: '请核对以上合约地址与参数无误后再点击确认，交易将唤起您的欧易钱包签名。',
-        cancelBtn: '取消',
-        confirmSignBtn: '确认并唤起钱包',
-        installModalTitle: '添加到主屏幕 / 安装 App',
-        iosInstallSteps: '点击底部工具栏的「分享」图标（方框加向上箭头），向下滑动并选择「添加到主屏幕」，即可像原生 App 一样全屏打开。',
-        androidInstallSteps: '点击右上角菜单按钮（三个点），选择「安装应用」或「添加到主屏幕」。',
-        gotItBtn: '知道了',
-        langToggle: 'EN'
+        settingsDesc: '提示：可直接从 Etherscan 复制质押交易的 To: 合约地址粘贴到下方。',
+        skyTokenContractLabel: 'SKY 代币合约 (ERC-20)', stakingContractLabel: '目标质押合约',
+        wcProjectIdLabel: 'WalletConnect Project ID',
+        wcProjectIdHint: '已预填你的 Reown/WalletConnect Project ID；修改后会保存到本地浏览器存储。',
+        qrModalTitle: '扫码连接欧易钱包', qrInstructions: '打开欧易 App → 扫一扫 → 扫描下方二维码确认连接',
+        copyUriBtn: '复制连接链接', refreshQrBtn: '刷新二维码', fallbackConnectBtn: '直接唤起浏览器插件 / 欧易 App',
+        saveSettingsBtn: '保存并应用', resetSettingsBtn: '恢复默认地址', txLogTitle: '交易状态追踪', clearBtn: '清空',
+        navOverview: '总览', navUnstake: '质押/赎回', navRewards: '奖励', navSettings: '合约设置',
+        txPreviewTitle: '交易签名确认预览', txPreviewWarn: '请核对合约地址与参数无误后再确认签名。',
+        cancelBtn: '取消', confirmSignBtn: '确认并唤起钱包', installModalTitle: '添加到主屏幕 / 安装 App',
+        iosInstallSteps: '点击 Safari 底部「分享」图标，选择「添加到主屏幕」。',
+        androidInstallSteps: '点击浏览器菜单，选择「安装应用」或「添加到主屏幕」。',
+        gotItBtn: '知道了', langToggle: 'EN'
       },
       en: {
-        securityBanner: '🔒 100% local browser execution · No backend or tracking · Always verify contract addresses',
-        notConnected: 'Not connected',
-        installBtnShort: 'Install App',
-        connectOkx: 'Connect OKX',
-        wrongNetworkMsg: 'Wrong network. Please switch to Ethereum Mainnet (Chain ID: 1).',
-        switchMainnet: 'Switch to Mainnet',
+        securityBanner: '🔒 100% local execution · Verify contract addresses before signing',
+        notConnected: 'Not connected', installBtnShort: 'Install App', connectOkx: 'Connect OKX',
+        wrongNetworkMsg: 'Wrong network. Switch to Ethereum Mainnet (Chain ID: 1).', switchMainnet: 'Switch to Mainnet',
         noWalletTitle: 'OKX Wallet Not Detected',
-        noWalletDesc: 'If you are on a regular mobile browser, tap below to open this page directly inside the OKX Wallet App.',
-        openInOkxApp: 'Open in OKX Wallet App ↗',
-        ethBalanceLabel: 'ETH Balance (Gas)',
-        skyBalanceLabel: 'SKY Balance',
-        accountOverviewTitle: 'Wallet & Position Overview',
-        refreshBtn: 'Refresh',
-        connectedAddrLabel: 'Wallet Address:',
-        quickUnstake: 'Unstake SKY →',
-        quickRewards: 'Claim Rewards →',
-        pwaCardTitle: 'Install to Home Screen (PWA)',
-        pwaCardDesc: 'Works on iOS Safari & Android Chrome for a full-screen app experience.',
-        installGuideBtn: 'Install Guide',
-        unstakeTitle: 'Unstake SKY Principal',
-        ownerLabel: 'owner (Position Owner)',
-        indexLabel: 'index (Urn Index)',
-        toLabel: 'to (Recipient Address)',
-        amountLabel: 'Amount to Unstake (SKY)',
-        walletSkyHint: 'Balance:',
-        previewUnstakeBtn: 'Preview & Sign Unstake',
-        rewardsTitle: 'Claim Rewards / Exit All',
-        rewardsDesc: 'Calls your configured staking contract directly to claim rewards or exit your full principal + rewards.',
-        btnGetReward: 'Claim (getReward)',
-        btnExit: 'Exit All (exit)',
-        settingsTitle: 'Smart Contract Configuration',
-        settingsDesc: 'Paste the exact target contract address from your Etherscan deposit transaction (To:) so it works for both Lockstake Engine and Staking Rewards.',
-        skyTokenContractLabel: 'SKY Token Contract (ERC-20)',
-        stakingContractLabel: 'Target Staking Contract (Lockstake / Staking Rewards)',
-        wcProjectIdLabel: 'WalletConnect Project ID (for QR Relay)',
-        wcProjectIdHint: 'Enter your free Project ID from cloud.reown.com for live WalletConnect v2 QR pairing; otherwise a local pairing URI is shown with extension/app fallback.',
-        qrModalTitle: 'Scan to Connect OKX Wallet',
-        qrInstructions: 'Open OKX App → Tap Scan at top-right → Scan the QR code below to connect',
-        copyUriBtn: 'Copy URI',
-        refreshQrBtn: 'Refresh QR',
-        fallbackConnectBtn: 'Use Browser Extension / OKX App',
-        saveSettingsBtn: 'Save & Apply',
-        resetSettingsBtn: 'Reset Defaults',
-        txLogTitle: 'Transaction Status Tracker',
-        clearBtn: 'Clear',
-        navOverview: 'Overview',
-        navUnstake: 'Unstake',
-        navRewards: 'Rewards',
-        navSettings: 'Settings',
-        txPreviewTitle: 'Transaction Preview',
-        txPreviewWarn: 'Verify the contract address and parameters before confirming in OKX Wallet.',
-        cancelBtn: 'Cancel',
-        confirmSignBtn: 'Confirm & Sign',
-        installModalTitle: 'Add to Home Screen / Install',
-        iosInstallSteps: 'Tap the Share icon at the bottom of Safari, then scroll down and select "Add to Home Screen".',
-        androidInstallSteps: 'Tap the browser menu (three dots) and select "Install app" or "Add to Home screen".',
-        gotItBtn: 'Got it',
-        langToggle: '中文'
+        noWalletDesc: 'Open inside OKX Wallet App browser or pair via WalletConnect v2 QR.',
+        openInOkxApp: 'Open in OKX Wallet App ↗', ethBalanceLabel: 'ETH Balance (Gas)', skyBalanceLabel: 'SKY Balance',
+        accountOverviewTitle: 'Wallet & Position Overview', refreshBtn: 'Refresh', connectedAddrLabel: 'Address:',
+        quickUnstake: 'Unstake SKY →', quickRewards: 'Claim Rewards →', pwaCardTitle: 'Install to Home Screen',
+        pwaCardDesc: 'Full-screen PWA on iOS Safari & Android Chrome.', installGuideBtn: 'Install Guide',
+        unstakeTitle: 'Unstake SKY Principal', ownerLabel: 'owner', indexLabel: 'index', toLabel: 'to',
+        amountLabel: 'Amount (SKY)', walletSkyHint: 'Balance:', previewUnstakeBtn: 'Preview & Sign Unstake',
+        rewardsTitle: 'Claim Rewards / Exit All', rewardsDesc: 'Calls your configured staking contract directly.',
+        btnGetReward: 'Claim (getReward)', btnExit: 'Exit All (exit)', settingsTitle: 'Contract Configuration',
+        settingsDesc: 'Paste the exact target contract address from Etherscan.', skyTokenContractLabel: 'SKY Token (ERC-20)',
+        stakingContractLabel: 'Target Staking Contract', wcProjectIdLabel: 'WalletConnect Project ID',
+        wcProjectIdHint: 'Pre-filled with your Reown/WalletConnect Project ID; saved in localStorage.',
+        qrModalTitle: 'Scan to Connect OKX Wallet', qrInstructions: 'Open OKX App → Scan QR code below',
+        copyUriBtn: 'Copy URI', refreshQrBtn: 'Refresh QR', fallbackConnectBtn: 'Use Extension / OKX App',
+        saveSettingsBtn: 'Save & Apply', resetSettingsBtn: 'Reset Defaults', txLogTitle: 'Transaction Logs', clearBtn: 'Clear',
+        navOverview: 'Overview', navUnstake: 'Unstake', navRewards: 'Rewards', navSettings: 'Settings',
+        txPreviewTitle: 'Transaction Preview', txPreviewWarn: 'Verify contract address and params before signing.',
+        cancelBtn: 'Cancel', confirmSignBtn: 'Confirm & Sign', installModalTitle: 'Add to Home Screen',
+        iosInstallSteps: 'Tap Share in Safari, then "Add to Home Screen".',
+        androidInstallSteps: 'Tap browser menu, then "Install app".', gotItBtn: 'Got it', langToggle: '中文'
       }
     };
 
     let lang = 'zh';
-    let unstakeMode = 'lockstake'; // 'lockstake' | 'staking'
+    let unstakeMode = 'lockstake';
     let walletProvider = null;
-    let ethersProvider = null;
+    let wcProvider = null;
     let userAddress = null;
     let lastSkyBalanceStr = '0';
-    let pendingTx = null; // { to, data, label }
+    let pendingTx = null;
     let currentPairingUri = '';
-    let qrInstance = null;
 
-    // Set OKX Wallet deep link
     const okxDeepLink = `okx://wallet/dapp/url?dappUrl=${encodeURIComponent(window.location.href)}`;
     document.getElementById('okx-deeplink-btn').href = okxDeepLink;
 
-    // Logging helper
     function log(msg, type = 'info', txHash = null) {
       const box = document.getElementById('tx-logs');
       const time = new Date().toLocaleTimeString();
       const row = document.createElement('div');
-      let cls = 'text-slate-300';
-      if (type === 'success') cls = 'text-emerald-400';
-      if (type === 'error') cls = 'text-rose-400';
-      if (type === 'warn') cls = 'text-amber-300';
+      const cls = type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-rose-400' : type === 'warn' ? 'text-amber-300' : 'text-slate-300';
       row.className = `${cls} break-all`;
       row.innerHTML = txHash
         ? `<span class="text-slate-500">[${time}]</span> ${msg} <a href="https://etherscan.io/tx/${txHash}" target="_blank" rel="noopener noreferrer" class="underline text-blue-400 ml-1">Etherscan ↗</a>`
@@ -604,7 +519,6 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // Bilingual apply
     function applyLang(nextLang) {
       lang = nextLang;
       const d = i18n[lang];
@@ -619,45 +533,29 @@
       }
     }
 
-    document.getElementById('lang-toggle-btn').addEventListener('click', () => {
-      applyLang(lang === 'zh' ? 'en' : 'zh');
-    });
+    document.getElementById('lang-toggle-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
 
-    // Bottom Navigation & Quick Jump
     function switchTab(tabName) {
       document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
       document.getElementById(`view-${tabName}`).classList.remove('hidden');
-
       document.querySelectorAll('.bottom-tab-btn').forEach(b => {
         const active = b.getAttribute('data-tab') === tabName;
         b.classList.toggle('text-emerald-400', active);
         b.classList.toggle('text-slate-400', !active);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    document.querySelectorAll('.bottom-tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab'))));
+    document.querySelectorAll('.nav-jump-btn').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-goto'))));
 
-    document.querySelectorAll('.bottom-tab-btn').forEach(b => {
-      b.addEventListener('click', () => switchTab(b.getAttribute('data-tab')));
-    });
-    document.querySelectorAll('.nav-jump-btn').forEach(b => {
-      b.addEventListener('click', () => switchTab(b.getAttribute('data-goto')));
-    });
-
-    // Unstake mode toggle
     document.getElementById('mode-lockstake-btn').addEventListener('click', () => {
       unstakeMode = 'lockstake';
-      document.getElementById('mode-lockstake-btn').className = 'py-2 rounded-lg text-xs font-semibold bg-[#131823] text-emerald-400 border border-[#1e2738] transition cursor-pointer';
-      document.getElementById('mode-staking-btn').className = 'py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition cursor-pointer';
       document.getElementById('lockstake-extra-fields').classList.remove('hidden');
     });
     document.getElementById('mode-staking-btn').addEventListener('click', () => {
       unstakeMode = 'staking';
-      document.getElementById('mode-staking-btn').className = 'py-2 rounded-lg text-xs font-semibold bg-[#131823] text-blue-400 border border-[#1e2738] transition cursor-pointer';
-      document.getElementById('mode-lockstake-btn').className = 'py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition cursor-pointer';
       document.getElementById('lockstake-extra-fields').classList.add('hidden');
     });
 
-    // Wei conversion helper
     function toWei(valStr) {
       try {
         const s = (valStr || '').trim();
@@ -667,8 +565,7 @@
         return 'Invalid';
       }
     }
-
-    document.getElementById('input-amount').addEventListener('input', (e) => {
+    document.getElementById('input-amount').addEventListener('input', e => {
       document.getElementById('preview-wei').textContent = toWei(e.target.value);
     });
     document.getElementById('btn-max-amount').addEventListener('click', () => {
@@ -676,119 +573,147 @@
       document.getElementById('preview-wei').textContent = toWei(lastSkyBalanceStr);
     });
 
-    // Settings persistence
-    document.getElementById('btn-save-settings').addEventListener('click', () => {
-      const sky = document.getElementById('cfg-sky-token').value.trim();
-      const stk = document.getElementById('cfg-staking-contract').value.trim();
-      const wcId = document.getElementById('cfg-wc-project-id').value.trim();
-      if (!ethers.isAddress(sky) || !ethers.isAddress(stk)) {
-        log('Invalid contract address format.', 'error');
-        return;
+    function getReadProvider() {
+      if (walletProvider) return new ethers.BrowserProvider(walletProvider);
+      for (const url of PUBLIC_RPCS) {
+        try { return new ethers.JsonRpcProvider(url, 1); } catch {}
       }
-      if (wcId) {
-        localStorage.setItem('sky_wc_project_id', wcId);
-      } else {
-        localStorage.removeItem('sky_wc_project_id');
+      return null;
+    }
+
+    async function checkChain() {
+      if (!walletProvider) return;
+      try {
+        const chainId = await walletProvider.request({ method: 'eth_chainId' });
+        const isMainnet = chainId === '0x1';
+        document.getElementById('network-warning').classList.toggle('hidden', isMainnet);
+        document.getElementById('header-chain-dot').className = `w-1.5 h-1.5 rounded-full ${isMainnet ? 'bg-emerald-400' : 'bg-amber-400'}`;
+        document.getElementById('header-chain-text').textContent = isMainnet ? 'Ethereum Mainnet' : `Chain ${parseInt(chainId, 16)}`;
+      } catch (e) {
+        log(`Chain check failed: ${e.message || e}`, 'warn');
       }
-      log('Settings saved.', 'success');
-      refreshBalances();
+    }
+
+    document.getElementById('switch-mainnet-btn').addEventListener('click', async () => {
+      if (!walletProvider) return;
+      try {
+        await walletProvider.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x1' }] });
+        await checkChain();
+        await refreshBalances();
+      } catch (e) {
+        log(`Switch chain failed: ${e.message || e}`, 'error');
+      }
     });
-    // Connect Wallet (OKX Wallet first - Direct Extension / Deep Link Fallback)
-    async function connectWallet() {
-      let providerName = '';
-      if (typeof window.okxwallet !== 'undefined') {
-        walletProvider = window.okxwallet;
-        providerName = 'OKX Wallet';
-      } else if (typeof window.ethereum !== 'undefined') {
-        walletProvider = window.ethereum;
-        providerName = 'Ethereum Wallet';
-      } else {
+
+    async function refreshBalances() {
+      if (!userAddress) return;
+      const skyToken = document.getElementById('cfg-sky-token').value.trim() || DEFAULT_SKY_TOKEN;
+      let ethStr = '--';
+      let skyStr = '--';
+
+      const providers = [];
+      if (walletProvider) providers.push(new ethers.BrowserProvider(walletProvider));
+      for (const url of PUBLIC_RPCS) providers.push(new ethers.JsonRpcProvider(url, 1));
+
+      for (const p of providers) {
+        try {
+          const [ethWei, skyWei] = await Promise.all([
+            p.getBalance(userAddress),
+            new ethers.Contract(skyToken, ERC20_ABI, p).balanceOf(userAddress)
+          ]);
+          ethStr = Number(ethers.formatEther(ethWei)).toFixed(4);
+          skyStr = Number(ethers.formatUnits(skyWei, 18)).toFixed(2);
+          lastSkyBalanceStr = ethers.formatUnits(skyWei, 18);
+          break;
+        } catch {}
+      }
+
+      document.getElementById('ov-eth-bal').textContent = ethStr;
+      document.getElementById('ov-sky-bal').textContent = skyStr;
+      document.getElementById('inline-sky-bal').textContent = skyStr;
+      if (ethStr === '--' && skyStr === '--') {
+        log('RPC balance query failed on all endpoints.', 'warn');
+      }
+    }
+
+    document.getElementById('refresh-all-btn').addEventListener('click', refreshBalances);
+
+    function onConnected(addr, label) {
+      userAddress = addr;
+      document.getElementById('connect-btn-label').textContent = `${addr.slice(0, 6)}...${addr.slice(-4)}`;
+      document.getElementById('ov-address').textContent = addr;
+      document.getElementById('input-owner').value = addr;
+      document.getElementById('input-to').value = addr;
+      document.getElementById('okx-deeplink-card').classList.add('hidden');
+      closeQrModal();
+      log(`Connected via ${label}: ${addr}`, 'success');
+      checkChain();
+      refreshBalances();
+    }
+
+    async function connectInjected() {
+      const injected = window.okxwallet || window.ethereum;
+      if (!injected) {
         document.getElementById('okx-deeplink-card').classList.remove('hidden');
-        log('No injected wallet found. Opening OKX Wallet App deep link.', 'warn');
         window.location.href = okxDeepLink;
         return;
       }
+      walletProvider = injected;
+      const accounts = await walletProvider.request({ method: 'eth_requestAccounts' });
+      if (!accounts?.length) throw new Error('No authorized accounts');
+      onConnected(accounts[0], window.okxwallet ? 'OKX Wallet' : 'Injected Wallet');
+      walletProvider.on?.('chainChanged', () => { checkChain(); refreshBalances(); });
+      walletProvider.on?.('accountsChanged', accs => { if (accs?.length) onConnected(accs[0], 'Account Changed'); });
+    }
+
+    async function startWalletConnectQr() {
+      const projectId = (document.getElementById('cfg-wc-project-id').value || '').trim() || DEFAULT_WC_PROJECT_ID;
+      const badge = document.getElementById('qr-status-badge');
+      const box = document.getElementById('qr-code-box');
+      box.innerHTML = '';
+      badge.textContent = '正在初始化 WalletConnect v2 中继...';
 
       try {
-        const accounts = await walletProvider.request({ method: 'eth_requestAccounts' });
-        if (!accounts || !accounts.length) throw new Error('No account authorized');
-        userAddress = accounts[0];
-        ethersProvider = new ethers.BrowserProvider(walletProvider);
-
-        document.getElementById('connect-btn-label').textContent = `${userAddress.slice(0, 6)}...${userAddress.slice(-4)}`;
-        document.getElementById('ov-address').textContent = userAddress;
-        document.getElementById('input-owner').value = userAddress;
-        document.getElementById('input-to').value = userAddress;
-        document.getElementById('okx-deeplink-card').classList.add('hidden');
-        closeQrModal();
-
-        log(`Connected via ${providerName}: ${userAddress}`, 'success');
-        await checkChain();
-        await refreshBalances();
-
-        if (walletProvider.on) {
-          walletProvider.on('chainChanged', () => { checkChain(); refreshBalances(); });
-          walletProvider.on('accountsChanged', (accs) => {
-            if (accs && accs.length) {
-              userAddress = accs[0];
-              document.getElementById('connect-btn-label').textContent = `${userAddress.slice(0, 6)}...${userAddress.slice(-4)}`;
-              document.getElementById('ov-address').textContent = userAddress;
-              refreshBalances();
-            }
-          });
+        const mod = await import('https://esm.sh/@walletconnect/ethereum-provider@2.17.0');
+        const EthereumProvider = mod.EthereumProvider;
+        if (wcProvider) {
+          try { await wcProvider.disconnect(); } catch {}
         }
-      } catch (err) {
-        log(`Connect failed: ${err.message || err}`, 'error');
-      }
-    }
-
-    // Generate WalletConnect v2 Pairing URI & render QR code
-    function randomHex(len) {
-      const arr = new Uint8Array(len / 2);
-      crypto.getRandomValues(arr);
-      return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    function renderQrCode() {
-      const box = document.getElementById('qr-code-box');
-      const badge = document.getElementById('qr-status-badge');
-      const wcId = (document.getElementById('cfg-wc-project-id').value || '').trim();
-      const topic = randomHex(64);
-      const symKey = randomHex(64);
-
-      if (wcId) {
-        currentPairingUri = `wc:${topic}@2?relay-protocol=irn&symKey=${symKey}&projectId=${encodeURIComponent(wcId)}`;
-        badge.textContent = lang === 'zh'
-          ? 'WalletConnect v2 配对码已生成，等待欧易 App 扫码...'
-          : 'WalletConnect v2 URI ready — waiting for scan...';
-        badge.className = 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-center';
-      } else {
-        currentPairingUri = `wc:${topic}@2?relay-protocol=irn&symKey=${symKey}`;
-        badge.textContent = lang === 'zh'
-          ? '未配置 Project ID（可在合约设置中填写以启用实时中继）'
-          : 'No Project ID set (add in Settings for live relay)';
-        badge.className = 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-center';
-      }
-
-      box.innerHTML = '';
-      if (typeof QRCode !== 'undefined') {
-        qrInstance = new QRCode(box, {
-          text: currentPairingUri,
-          width: 200,
-          height: 200,
-          colorDark: '#0b0e14',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
+        wcProvider = await EthereumProvider.init({
+          projectId,
+          chains: [1],
+          showQrModal: false,
+          metadata: {
+            name: 'Sky Manager',
+            description: 'Permissionless SKY Manager',
+            url: window.location.origin,
+            icons: []
+          }
         });
-      } else {
-        box.innerHTML = `<div class="text-xs text-slate-600 p-2 text-center">QR library loading...</div>`;
+
+        wcProvider.on('display_uri', (uri) => {
+          currentPairingUri = uri;
+          box.innerHTML = '';
+          new QRCode(box, { text: uri, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+          badge.textContent = '请使用欧易 App 扫码确认连接...';
+        });
+
+        const accounts = await wcProvider.enable();
+        walletProvider = wcProvider;
+        onConnected(accounts[0], 'WalletConnect v2');
+      } catch (err) {
+        badge.textContent = 'WC SDK 加载失败，请改用欧易内置浏览器直连';
+        log(`WalletConnect init error: ${err.message || err}`, 'warn');
       }
-      log('Generated new QR pairing URI.', 'info');
     }
 
     function openQrModal() {
       document.getElementById('qr-connect-modal').classList.remove('hidden');
-      renderQrCode();
+      if (window.okxwallet || window.ethereum) {
+        connectInjected().catch(e => log(e.message || e, 'error'));
+      } else {
+        startWalletConnectQr();
+      }
     }
     function closeQrModal() {
       document.getElementById('qr-connect-modal').classList.add('hidden');
@@ -796,25 +721,41 @@
 
     document.getElementById('connect-wallet-btn').addEventListener('click', openQrModal);
     document.getElementById('close-qr-btn').addEventListener('click', closeQrModal);
-    document.getElementById('btn-refresh-qr').addEventListener('click', renderQrCode);
-    document.getElementById('btn-fallback-connect').addEventListener('click', connectWallet);
+    document.getElementById('btn-refresh-qr').addEventListener('click', startWalletConnectQr);
+    document.getElementById('btn-fallback-connect').addEventListener('click', () => connectInjected().catch(e => log(e.message || e, 'error')));
 
-    document.getElementById('btn-copy-uri').addEventListener('click', () => {
-      if (!currentPairingUri) return;
-      const ta = document.createElement('textarea');
-      ta.value = currentPairingUri;
-      document.body.appendChild(ta);
-      ta.select();
+    document.getElementById('btn-copy-uri').addEventListener('click', async () => {
+      if (!currentPairingUri) return log('No pairing URI yet.', 'warn');
       try {
-        document.execCommand('copy');
-        log(lang === 'zh' ? '已复制连接链接到剪贴板。' : 'Pairing URI copied to clipboard.', 'success');
+        await navigator.clipboard.writeText(currentPairingUri);
+        log('URI copied.', 'success');
       } catch {
-        log('Copy failed. Please try again.', 'warn');
+        log('Copy failed.', 'warn');
       }
-      document.body.removeChild(ta);
     });
 
-    // Transaction Preview Modal helpers
+    // Settings
+    document.getElementById('btn-save-settings').addEventListener('click', () => {
+      const sky = document.getElementById('cfg-sky-token').value.trim();
+      const stk = document.getElementById('cfg-staking-contract').value.trim();
+      const wcId = document.getElementById('cfg-wc-project-id').value.trim();
+      if (!ethers.isAddress(sky) || !ethers.isAddress(stk)) return log('Invalid contract address.', 'error');
+      localStorage.setItem('sky_wc_project_id', wcId || DEFAULT_WC_PROJECT_ID);
+      log('Settings saved.', 'success');
+      refreshBalances();
+    });
+    document.getElementById('btn-reset-settings').addEventListener('click', () => {
+      document.getElementById('cfg-sky-token').value = DEFAULT_SKY_TOKEN;
+      document.getElementById('cfg-staking-contract').value = DEFAULT_LOCKSTAKE;
+      document.getElementById('cfg-wc-project-id').value = DEFAULT_WC_PROJECT_ID;
+      localStorage.removeItem('sky_wc_project_id');
+      log('Reset to defaults.', 'info');
+    });
+    document.getElementById('btn-clear-logs').addEventListener('click', () => {
+      document.getElementById('tx-logs').innerHTML = '';
+    });
+
+    // TX Preview & Send
     function openTxPreview(to, funcLabel, paramsText, data) {
       pendingTx = { to, data, label: funcLabel };
       document.getElementById('pv-contract').textContent = to;
@@ -829,77 +770,60 @@
     document.getElementById('confirm-send-tx-btn').addEventListener('click', async () => {
       if (!pendingTx) return;
       closeTxPreview();
-      if (!walletProvider || !userAddress) {
-        log(lang === 'zh' ? '请先连接欧易钱包！' : 'Please connect OKX Wallet first!', 'error');
-        return;
-      }
+      if (!walletProvider || !userAddress) return log('请先连接钱包！', 'error');
       try {
-        log(`Sending ${pendingTx.label}...`, 'info');
         const txHash = await walletProvider.request({
           method: 'eth_sendTransaction',
           params: [{ from: userAddress, to: pendingTx.to, data: pendingTx.data }]
         });
         log(`${pendingTx.label} submitted!`, 'success', txHash);
       } catch (err) {
-        log(`Transaction failed or rejected: ${err.message || err}`, 'error');
+        log(`TX failed: ${err.message || err}`, 'error');
       } finally {
         pendingTx = null;
       }
     });
 
-    // Build Unstake preview
     document.getElementById('btn-preview-unstake').addEventListener('click', () => {
       const target = document.getElementById('cfg-staking-contract').value.trim();
       const wad = toWei(document.getElementById('input-amount').value);
-      if (!ethers.isAddress(target)) return log('Invalid target staking contract.', 'error');
-      if (wad === '0' || wad === 'Invalid') return log('Please enter a valid positive SKY amount.', 'error');
+      if (!ethers.isAddress(target)) return log('Invalid target contract.', 'error');
+      if (wad === '0' || wad === 'Invalid') return log('Invalid SKY amount.', 'error');
 
       if (unstakeMode === 'lockstake') {
         const owner = document.getElementById('input-owner').value.trim();
         const index = document.getElementById('input-index').value.trim() || '0';
         const to = document.getElementById('input-to').value.trim();
-        if (!ethers.isAddress(owner) || !ethers.isAddress(to)) {
-          return log('Please enter valid owner and recipient addresses.', 'error');
-        }
-        const iface = new ethers.Interface(LOCKSTAKE_ABI);
-        const data = iface.encodeFunctionData('free', [owner, BigInt(index), to, BigInt(wad)]);
-        openTxPreview(target, 'free(address,uint256,address,uint256)',
-          `owner: ${owner}\nindex: ${index}\nto: ${to}\nwad: ${wad}`, data);
+        if (!ethers.isAddress(owner) || !ethers.isAddress(to)) return log('Invalid owner/to address.', 'error');
+        const data = new ethers.Interface(LOCKSTAKE_ABI).encodeFunctionData('free', [owner, BigInt(index), to, BigInt(wad)]);
+        openTxPreview(target, 'free(address,uint256,address,uint256)', `owner: ${owner}\nindex: ${index}\nto: ${to}\nwad: ${wad}`, data);
       } else {
-        const iface = new ethers.Interface(STAKING_ABI);
-        const data = iface.encodeFunctionData('withdraw', [BigInt(wad)]);
+        const data = new ethers.Interface(STAKING_ABI).encodeFunctionData('withdraw', [BigInt(wad)]);
         openTxPreview(target, 'withdraw(uint256)', `amount: ${wad}`, data);
       }
     });
 
-    // Rewards preview
     document.getElementById('btn-preview-reward').addEventListener('click', () => {
       const target = document.getElementById('cfg-staking-contract').value.trim();
-      if (!ethers.isAddress(target)) return log('Invalid target staking contract.', 'error');
-      const iface = new ethers.Interface(STAKING_ABI);
-      const data = iface.encodeFunctionData('getReward', []);
+      if (!ethers.isAddress(target)) return log('Invalid target contract.', 'error');
+      const data = new ethers.Interface(STAKING_ABI).encodeFunctionData('getReward', []);
       openTxPreview(target, 'getReward()', '(no parameters)', data);
     });
 
     document.getElementById('btn-preview-exit').addEventListener('click', () => {
       const target = document.getElementById('cfg-staking-contract').value.trim();
-      if (!ethers.isAddress(target)) return log('Invalid target staking contract.', 'error');
-      const iface = new ethers.Interface(STAKING_ABI);
-      const data = iface.encodeFunctionData('exit', []);
-      openTxPreview(target, 'exit()', '(no parameters — withdraws all & claims rewards)', data);
+      if (!ethers.isAddress(target)) return log('Invalid target contract.', 'error');
+      const data = new ethers.Interface(STAKING_ABI).encodeFunctionData('exit', []);
+      openTxPreview(target, 'exit()', '(no parameters)', data);
     });
 
-    // Auto-show deep link hint on load if no provider detected
+    // Install modal
+    const openInstall = () => document.getElementById('install-modal').classList.remove('hidden');
+    const closeInstall = () => document.getElementById('install-modal').classList.add('hidden');
+    document.getElementById('install-open-btn').addEventListener('click', openInstall);
+    document.getElementById('install-card-btn').addEventListener('click', openInstall);
+    document.getElementById('close-install-btn').addEventListener('click', closeInstall);
+    document.getElementById('ok-install-btn').addEventListener('click', closeInstall);
+
     window.addEventListener('load', () => {
-      const savedWcId = localStorage.getItem('sky_wc_project_id');
-      if (savedWcId) {
-        document.getElementById('cfg-wc-project-id').value = savedWcId;
-      }
-      applyLang('zh');
-      if (typeof window.okxwallet === 'undefined' && typeof window.ethereum === 'undefined') {
-        document.getElementById('okx-deeplink-card').classList.remove('hidden');
-      }
-    });
-  </script>
-</body>
-</html>
+      const savedWcId = localStorage.getItem('sky_wc_project_id') || DEFAULT_WC_PROJECT_ID;
