@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN" class="dark">
 <head>
@@ -8,822 +7,519 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sky Manager" />
-  <title>Sky Permissionless Manager — cp0x Style PWA</title>
+  <title>Sky Manager — PWA</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b0e14'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='%2310b981' stroke-width='4' opacity='0.5'/%3E%3Cpath d='M64 26L98 46v36L64 102 30 82V46z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M64 64l34-18M64 64v38M64 64L30 46' fill='none' stroke='%233b82f6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b0e14'/%3E%3Cpath d='M64 26L98 46v36L64 102 30 82V46z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M64 64l34-18M64 64v38M64 64L30 46' fill='none' stroke='%233b82f6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b0e14'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='%2310b981' stroke-width='4' opacity='0.5'/%3E%3Cpath d='M64 26L98 46v36L64 102 30 82V46z' fill='none' stroke='%2310b981' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M64 64l34-18M64 64v38M64 64L30 46' fill='none' stroke='%233b82f6' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Sky%20Manager%22%2C%22short_name%22%3A%22Sky%20Manager%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0e14%22%2C%22theme_color%22%3A%22%230b0e14%22%7D" />
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            appbg: '#0b0e14',
-            appcard: '#131823',
-            appborder: '#1e2738',
-            em: '#10b981',
-            bl: '#3b82f6',
-          }
-        }
-      }
-    };
-  </script>
   <style>
     body {
-      background-color: #0b0e14;
+      background: #0b0e14;
       color: #f1f5f9;
       min-height: 100vh;
       padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+      font-family: system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    .surface-card {
-      background-color: #131823;
+    .card {
+      background: #131823;
       border: 1px solid #1e2738;
+      border-radius: 1rem;
     }
     .bottom-nav {
-      background: rgba(11, 14, 20, 0.94);
+      background: rgba(11, 14, 20, 0.95);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid #1e2738;
       padding-bottom: env(safe-area-inset-bottom);
     }
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: #0b0e14; }
-    ::-webkit-scrollbar-thumb { background: #263147; border-radius: 999px; }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-
-  <div class="bg-emerald-500/10 border-b border-emerald-500/20 px-4 py-2 text-center text-[11px] sm:text-xs text-emerald-300/95">
-    <span data-i18n="securityBanner">🔒 100% 本地运行 · 无后台服务器与追踪脚本 · 签名前请务必核对目标合约地址</span>
+<body>
+  <div class="bg-emerald-500/10 border-b border-emerald-500/20 px-4 py-2 text-center text-[11px] text-emerald-300">
+    100% 本地运行 · 签名前请务必核对目标合约地址与网络 (Ethereum Mainnet)
   </div>
 
-  <header class="sticky top-0 z-30 bg-[#0b0e14]/90 backdrop-blur-md border-b border-[#1e2738]">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-[#131823] border border-emerald-500/30 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2.5L20.5 7.5v9L12 21.5 3.5 16.5v-9L12 2.5z" stroke="#10b981" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M12 12l8.5-4.5M12 12v9.5M12 12L3.5 7.5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-white truncate tracking-tight">Sky Manager</h1>
-          <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
-            <span id="header-chain-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
-            <span id="header-chain-text" data-i18n="notConnected">未连接钱包</span>
-          </div>
-        </div>
+  <header class="sticky top-0 z-30 bg-[#0b0e14]/95 backdrop-blur-md border-b border-[#1e2738] px-4 py-3 flex items-center justify-between gap-2">
+    <div class="min-w-0">
+      <div class="font-bold text-sm truncate">Sky Manager</div>
+      <div class="flex items-center gap-1.5 text-xs text-slate-400">
+        <span id="chain-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+        <span id="status-text">未连接钱包</span>
       </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="install-open-btn" type="button" title="Install App"
-          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[#131823] hover:bg-[#1a2232] text-slate-200 border border-[#1e2738] transition cursor-pointer">
-          <span data-i18n="installBtnShort">安装 App</span>
-        </button>
-        <button id="lang-toggle-btn" type="button"
-          class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-[#131823] hover:bg-[#1a2232] text-slate-200 border border-[#1e2738] transition cursor-pointer">
-          EN
-        </button>
-        <button id="connect-wallet-btn" type="button"
-          class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#05110d] shadow-lg shadow-emerald-500/20 transition active:scale-[0.98] cursor-pointer whitespace-nowrap">
-          <span id="connect-btn-label" data-i18n="connectOkx">连接欧易钱包</span>
-        </button>
-      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="install-btn" type="button" class="hidden px-2.5 py-2 rounded-xl text-xs bg-[#131823] border border-[#1e2738] text-emerald-300">安装</button>
+      <button id="connect-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">连接欧易钱包</button>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 pt-5 space-y-4">
-    <div id="network-warning" class="hidden surface-card rounded-2xl p-3.5 border-amber-500/40 bg-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="text-xs text-amber-200">
-        <span data-i18n="wrongNetworkMsg">当前网络不是以太坊主网 (Chain ID: 1)，请先切换网络。</span>
-      </div>
-      <button id="switch-mainnet-btn" type="button"
-        class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer whitespace-nowrap">
-        <span data-i18n="switchMainnet">一键切换至以太坊主网</span>
-      </button>
+  <main class="max-w-2xl mx-auto p-4 space-y-4">
+    <div id="net-warn" class="hidden card p-3.5 border-amber-500/40 bg-amber-500/10 flex items-center justify-between gap-2 text-xs text-amber-200">
+      <span>当前不是以太坊主网 (Chain ID: 1)</span>
+      <button id="switch-net-btn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-semibold shrink-0">切换主网</button>
     </div>
 
-    <div id="okx-deeplink-card" class="hidden surface-card rounded-2xl p-4 border-blue-500/30 bg-blue-500/5 space-y-3">
-      <div class="text-xs text-slate-300 space-y-1">
-        <p class="font-semibold text-white" data-i18n="noWalletTitle">未检测到欧易钱包插件或 DApp 环境</p>
-        <p data-i18n="noWalletDesc">建议直接在欧易钱包 App 内置浏览器打开本页面，或先在设置/弹窗里走 WalletConnect 扫码。</p>
-      </div>
-      <a id="okx-deeplink-btn" href="#"
-        class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">
-        <span data-i18n="openInOkxApp">在欧易钱包 App 中打开 ↗</span>
-      </a>
-    </div>
-
-    <!-- TAB 1: Overview -->
-    <section id="view-overview" class="app-view space-y-4">
+    <section id="tab-overview" class="tab-panel space-y-3">
       <div class="grid grid-cols-2 gap-3">
-        <div class="surface-card rounded-2xl p-4 space-y-1.5">
-          <div class="flex items-center justify-between text-xs text-slate-400">
-            <span data-i18n="ethBalanceLabel">ETH 余额 (Gas)</span>
-            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-          </div>
-          <div id="ov-eth-bal" class="text-xl sm:text-2xl font-bold font-mono text-white truncate">--</div>
-          <div class="text-[11px] text-slate-500">Ethereum Mainnet</div>
+        <div class="card p-4">
+          <div class="text-xs text-slate-400">ETH 余额 (Gas)</div>
+          <div id="eth-bal" class="text-xl font-mono mt-1">--</div>
         </div>
-
-        <div class="surface-card rounded-2xl p-4 space-y-1.5">
-          <div class="flex items-center justify-between text-xs text-slate-400">
-            <span data-i18n="skyBalanceLabel">SKY 余额</span>
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          </div>
-          <div id="ov-sky-bal" class="text-xl sm:text-2xl font-bold font-mono text-emerald-400 truncate">--</div>
-          <div class="text-[11px] text-slate-500 font-mono truncate">0x5607...9279</div>
+        <div class="card p-4">
+          <div class="text-xs text-slate-400">SKY 余额</div>
+          <div id="sky-bal" class="text-xl font-mono text-emerald-400 mt-1">--</div>
         </div>
       </div>
 
-      <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-semibold text-white" data-i18n="accountOverviewTitle">钱包与仓位概览</h2>
-          <button id="refresh-all-btn" type="button"
-            class="px-2.5 py-1 rounded-lg text-xs text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 transition cursor-pointer">
-            <span data-i18n="refreshBtn">刷新余额</span>
-          </button>
-        </div>
-
-        <div class="bg-[#0b0e14] border border-[#1e2738] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <span class="text-slate-400" data-i18n="connectedAddrLabel">当前钱包地址：</span>
-          <span id="ov-address" class="font-mono text-slate-200 break-all">--</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <button type="button" data-goto="unstake"
-            class="nav-jump-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer">
-            <span data-i18n="quickUnstake">去赎回 SKY →</span>
-          </button>
-          <button type="button" data-goto="rewards"
-            class="nav-jump-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-500/30 transition cursor-pointer">
-            <span data-i18n="quickRewards">领取奖励 →</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="surface-card rounded-2xl p-4 flex items-center justify-between gap-3">
-        <div class="text-xs space-y-0.5">
-          <p class="font-semibold text-white" data-i18n="pwaCardTitle">安装到手机主屏幕 (PWA)</p>
-          <p class="text-slate-400" data-i18n="pwaCardDesc">支持 iOS Safari 与 Android Chrome，像原生 App 一样全屏打开。</p>
-        </div>
-        <button id="install-card-btn" type="button"
-          class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#1a2232] hover:bg-[#232e44] text-white border border-[#2a364e] transition cursor-pointer shrink-0">
-          <span data-i18n="installGuideBtn">安装指引</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- TAB 2: Unstake -->
-    <section id="view-unstake" class="app-view hidden space-y-4">
-      <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="card p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm sm:text-base font-bold text-white" data-i18n="unstakeTitle">赎回 SKY 本金</h2>
-          <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-lg">18 Decimals</span>
+          <span class="text-xs text-slate-400">当前钱包地址</span>
+          <button id="refresh-btn" type="button" class="px-3 py-1 rounded-lg text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">刷新余额</button>
         </div>
-
-        <div class="grid grid-cols-2 gap-2 bg-[#0b0e14] p-1 rounded-xl border border-[#1e2738]">
-          <button id="mode-lockstake-btn" type="button"
-            class="py-2 rounded-lg text-xs font-semibold bg-[#131823] text-emerald-400 border border-[#1e2738] transition cursor-pointer">
-            Lockstake: free()
-          </button>
-          <button id="mode-staking-btn" type="button"
-            class="py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition cursor-pointer">
-            Rewards: withdraw()
-          </button>
-        </div>
-
-        <div id="lockstake-extra-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="sm:col-span-2 space-y-1">
-            <label class="text-xs text-slate-400" data-i18n="ownerLabel">owner (仓位所有者地址)</label>
-            <input id="input-owner" type="text" placeholder="0x..."
-              class="w-full bg-[#0b0e14] border border-[#1e2738] focus:border-emerald-500 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-mono text-white outline-none transition" />
-          </div>
-          <div class="space-y-1">
-            <label class="text-xs text-slate-400" data-i18n="indexLabel">index (仓位编号)</label>
-            <input id="input-index" type="number" min="0" value="0"
-              class="w-full bg-[#0b0e14] border border-[#1e2738] focus:border-emerald-500 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-mono text-white outline-none transition" />
-          </div>
-          <div class="sm:col-span-3 space-y-1">
-            <label class="text-xs text-slate-400" data-i18n="toLabel">to (接收 SKY 的地址)</label>
-            <input id="input-to" type="text" placeholder="0x..."
-              class="w-full bg-[#0b0e14] border border-[#1e2738] focus:border-emerald-500 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-mono text-white outline-none transition" />
-          </div>
-        </div>
-
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <label class="text-slate-300 font-medium" data-i18n="amountLabel">赎回数量 (SKY)</label>
-            <span class="text-slate-400"><span data-i18n="walletSkyHint">钱包余额:</span> <span id="inline-sky-bal" class="font-mono text-emerald-400">0</span></span>
-          </div>
-          <div class="flex gap-2">
-            <input id="input-amount" type="text" inputmode="decimal" placeholder="100"
-              class="flex-1 bg-[#0b0e14] border border-[#1e2738] focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white outline-none transition" />
-            <button id="btn-max-amount" type="button"
-              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition cursor-pointer whitespace-nowrap">
-              MAX / 全部
-            </button>
-          </div>
-          <div class="bg-[#0b0e14] border border-[#1e2738] rounded-xl px-3 py-2 text-[11px] font-mono text-slate-400 break-all">
-            Wei (10¹⁸): <span id="preview-wei" class="text-blue-400">0</span>
-          </div>
-        </div>
-
-        <button id="btn-preview-unstake" type="button"
-          class="w-full py-3 px-4 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#05110d] shadow-lg shadow-emerald-500/20 transition active:scale-[0.98] cursor-pointer">
-          <span data-i18n="previewUnstakeBtn">预览交易并签名赎回</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- TAB 3: Rewards -->
-    <section id="view-rewards" class="app-view hidden space-y-4">
-      <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
-        <h2 class="text-sm sm:text-base font-bold text-white" data-i18n="rewardsTitle">领取质押奖励 / 一键退出</h2>
-        <p class="text-xs text-slate-400 leading-relaxed" data-i18n="rewardsDesc">
-          直接调用您当前配置的目标质押合约。如果您质押在标准 StakingRewards 池中，可直接点击下方按钮领取奖励或一次性退出全部本金与奖励。
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <button id="btn-preview-reward" type="button"
-            class="py-3.5 px-4 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-500/20 transition active:scale-[0.98] cursor-pointer">
-            <span data-i18n="btnGetReward">领取奖励 (getReward)</span>
-          </button>
-          <button id="btn-preview-exit" type="button"
-            class="py-3.5 px-4 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#05110d] shadow-lg shadow-emerald-500/20 transition active:scale-[0.98] cursor-pointer">
-            <span data-i18n="btnExit">一键全部退出 (exit)</span>
-          </button>
+        <div id="addr-text" class="text-xs font-mono break-all bg-[#0b0e14] border border-[#1e2738] rounded-xl p-3">--</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-goto="unstake" class="jump-btn py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">去赎回 SKY →</button>
+          <button type="button" data-goto="rewards" class="jump-btn py-2.5 rounded-xl text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30">领取奖励 →</button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: Settings -->
-    <section id="view-settings" class="app-view hidden space-y-4">
-      <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
-        <h2 class="text-sm sm:text-base font-bold text-white" data-i18n="settingsTitle">智能合约地址配置</h2>
-        <p class="text-xs text-slate-400 leading-relaxed" data-i18n="settingsDesc">
-          提示：您可以直接从 Etherscan 中找到您当初质押 SKY 的那笔交易，复制 To: 旁边的实际合约地址粘贴到下方。
-        </p>
-
-        <div class="space-y-1.5">
-          <label class="text-xs font-medium text-slate-300" data-i18n="skyTokenContractLabel">SKY 代币合约 (ERC-20)</label>
-          <input id="cfg-sky-token" type="text" value="0x56072C95FAA701256059aa122697B133aDEd9279"
-            class="w-full bg-[#0b0e14] border border-[#1e2738] focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white outline-none transition" />
-        </div>
-
-        <div class="space-y-1.5">
-          <label class="text-xs font-medium text-slate-300" data-i18n="stakingContractLabel">目标质押合约 (Lockstake Engine / Staking Rewards)</label>
-          <input id="cfg-staking-contract" type="text" value="0xCe01C90dE7FD1bcFa39e237FE6D8D9F569e8A6a3"
-            class="w-full bg-[#0b0e14] border border-[#1e2738] focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white outline-none transition" />
-        </div>
-
-        <div class="space-y-1.5 pt-2 border-t border-[#1e2738]">
-          <label class="text-xs font-medium text-slate-300" data-i18n="wcProjectIdLabel">WalletConnect Project ID (用于扫码中继连接)</label>
-          <input id="cfg-wc-project-id" type="text" value="84f50a30058b9cf65a8363bd1cbace99"
-            class="w-full bg-[#0b0e14] border border-[#1e2738] focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white outline-none transition" />
-          <p class="text-[11px] text-slate-400" data-i18n="wcProjectIdHint">已预填你的 Reown/WalletConnect Project ID；修改后会保存到本地浏览器存储。</p>
-        </div>
-
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button id="btn-save-settings" type="button"
-            class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#05110d] transition cursor-pointer">
-            <span data-i18n="saveSettingsBtn">保存并应用</span>
-          </button>
-          <button id="btn-reset-settings" type="button"
-            class="px-4 py-2 rounded-xl text-xs font-medium bg-[#1a2232] hover:bg-[#232e44] text-slate-200 border border-[#2a364e] transition cursor-pointer">
-            <span data-i18n="resetSettingsBtn">恢复默认地址</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Transaction Log Card -->
-    <section class="surface-card rounded-2xl p-4 space-y-2">
+    <section id="tab-unstake" class="tab-panel hidden card p-4 space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-xs font-semibold text-slate-300" data-i18n="txLogTitle">交易状态追踪</h3>
-        <button id="btn-clear-logs" type="button" class="text-[11px] text-slate-400 hover:text-white cursor-pointer" data-i18n="clearBtn">清空</button>
+        <div class="font-semibold text-sm">赎回 SKY 本金</div>
+        <span class="text-[11px] font-mono text-emerald-400">18 Decimals</span>
       </div>
-      <div id="tx-logs" class="bg-[#0b0e14] border border-[#1e2738] rounded-xl p-3 h-28 overflow-y-auto text-[11px] font-mono space-y-1"></div>
+
+      <div class="grid grid-cols-2 gap-2 bg-[#0b0e14] p-1 rounded-xl border border-[#1e2738] text-xs">
+        <button id="mode-lock-btn" type="button" class="py-2 rounded-lg bg-[#131823] text-emerald-400 font-semibold">Lockstake: free()</button>
+        <button id="mode-stk-btn" type="button" class="py-2 rounded-lg text-slate-400">Rewards: withdraw()</button>
+      </div>
+
+      <div id="lock-fields" class="space-y-2">
+        <input id="in-owner" type="text" placeholder="owner 地址 (0x...)" class="w-full bg-[#0b0e14] border border-[#1e2738] rounded-xl px-3 py-2 text-xs font-mono" />
+        <div class="grid grid-cols-3 gap-2">
+          <input id="in-index" type="number" min="0" value="0" placeholder="index" class="bg-[#0b0e14] border border-[#1e2738] rounded-xl px-3 py-2 text-xs font-mono" />
+          <input id="in-to" type="text" placeholder="to 地址 (0x...)" class="col-span-2 bg-[#0b0e14] border border-[#1e2738] rounded-xl px-3 py-2 text-xs font-mono" />
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <input id="amt-input" type="text" inputmode="decimal" placeholder="输入数量 (如 100)" class="flex-1 bg-[#0b0e14] border border-[#1e2738] rounded-xl px-3 py-2.5 text-sm font-mono" />
+        <button id="max-btn" type="button" class="px-3 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">MAX</button>
+      </div>
+      <div class="text-[11px] font-mono text-slate-400 break-all">Wei: <span id="wei-preview" class="text-blue-400">0</span></div>
+      <button id="unstake-btn" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950">预览并签名赎回</button>
+    </section>
+
+    <section id="tab-rewards" class="tab-panel hidden card p-4 space-y-3">
+      <div class="font-semibold text-sm">领取奖励 / 一键退出</div>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="reward-btn" type="button" class="py-3 rounded-xl text-xs font-semibold bg-blue-600 text-white">getReward()</button>
+        <button id="exit-btn" type="button" class="py-3 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">exit()</button>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="tab-panel hidden card p-4 space-y-3">
+      <div class="font-semibold text-sm">合约与 WalletConnect 配置</div>
+      <div class="space-y-1">
+        <label class="text-xs text-slate-400">Project ID</label>
+        <input id="wc-id" type="text" value="84f50a30058b9cf65a8363bd1cbace99" class="w-full bg-[#0b0e14] border border-[#1e2738] rounded-xl px-3 py-2 text-xs font-mono" />
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs text-slate-400">SKY Token</label>
+        <input id="sky-addr" type="text" value="0x56072C95FAA701256059aa122697B133aDEd9279" class="w-full bg-[#0b0e14] border border-[#1e2738] rounded-xl px-3 py-2 text-xs font-mono" />
+      </div>
+      <div class="space-y-1">
+        <label class="text-xs text-slate-400">Staking Contract</label>
+        <input id="stk-addr" type="text" value="0xCe01C90dE7FD1bcFa39e237FE6D8D9F569e8A6a3" class="w-full bg-[#0b0e14] border border-[#1e2738] rounded-xl px-3 py-2 text-xs font-mono" />
+      </div>
+      <div class="flex gap-2">
+        <button id="save-cfg-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">保存配置</button>
+        <button id="reset-cfg-btn" type="button" class="px-4 py-2 rounded-xl text-xs bg-[#1e2738] text-slate-200">恢复默认</button>
+      </div>
+    </section>
+
+    <section class="card p-3 space-y-1.5">
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-slate-400">状态与交易日志</span>
+        <button id="clear-log-btn" type="button" class="text-[11px] text-slate-400">清空</button>
+      </div>
+      <div id="log-box" class="text-xs font-mono max-h-36 overflow-y-auto space-y-1 bg-[#0b0e14] border border-[#1e2738] rounded-xl p-2.5"></div>
     </section>
   </main>
 
-  <!-- Bottom Nav -->
   <nav class="bottom-nav fixed bottom-0 inset-x-0 z-30">
-    <div class="max-w-3xl mx-auto grid grid-cols-4 py-2 text-[11px]">
-      <button type="button" data-tab="overview" class="bottom-tab-btn flex flex-col items-center gap-0.5 text-emerald-400 cursor-pointer">
-        <span data-i18n="navOverview">总览</span>
-      </button>
-      <button type="button" data-tab="unstake" class="bottom-tab-btn flex flex-col items-center gap-0.5 text-slate-400 cursor-pointer">
-        <span data-i18n="navUnstake">质押/赎回</span>
-      </button>
-      <button type="button" data-tab="rewards" class="bottom-tab-btn flex flex-col items-center gap-0.5 text-slate-400 cursor-pointer">
-        <span data-i18n="navRewards">奖励</span>
-      </button>
-      <button type="button" data-tab="settings" class="bottom-tab-btn flex flex-col items-center gap-0.5 text-slate-400 cursor-pointer">
-        <span data-i18n="navSettings">合约设置</span>
-      </button>
+    <div class="max-w-2xl mx-auto grid grid-cols-4 py-2.5 text-xs">
+      <button type="button" data-tab="overview" class="nav-btn text-emerald-400">总览</button>
+      <button type="button" data-tab="unstake" class="nav-btn text-slate-400">质押/赎回</button>
+      <button type="button" data-tab="rewards" class="nav-btn text-slate-400">奖励</button>
+      <button type="button" data-tab="settings" class="nav-btn text-slate-400">设置</button>
     </div>
   </nav>
 
-  <!-- QR Modal -->
-  <div id="qr-connect-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl p-5 space-y-4 border-t sm:border border-[#263147]">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <h3 class="text-base font-bold text-white" data-i18n="qrModalTitle">扫码连接欧易钱包</h3>
-        </div>
-        <button id="close-qr-btn" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer">✕</button>
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="card w-full max-w-sm p-5 space-y-3 text-center">
+      <div class="font-bold text-sm">欧易连接 / 配对信息</div>
+      <div id="qr-box" class="bg-white p-3 rounded-xl inline-block"></div>
+      <div id="qr-uri" class="text-[11px] font-mono break-all text-slate-300 bg-[#0b0e14] p-2 rounded-lg"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="copy-uri-btn" type="button" class="py-2 rounded-xl text-xs bg-[#1e2738]">复制链接</button>
+        <button id="direct-connect-btn" type="button" class="py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">直连 / 唤起欧易</button>
       </div>
-      <p class="text-xs text-slate-300 leading-relaxed text-center" data-i18n="qrInstructions">
-        打开欧易 App (OKX) → 首页右上角扫一扫 → 扫描下方二维码确认连接
-      </p>
-      <div class="flex flex-col items-center justify-center gap-2.5">
-        <div class="bg-white p-3 rounded-2xl shadow-lg shadow-black/40">
-          <div id="qr-code-box" class="w-[200px] h-[200px] flex items-center justify-center"></div>
-        </div>
-        <div id="qr-status-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-center">
-          等待扫码配对...
-        </div>
+      <button id="close-qr-btn" type="button" class="w-full py-2 rounded-xl text-xs bg-[#0b0e14] border border-[#1e2738]">关闭</button>
+    </div>
+  </div>
+
+  <div id="tx-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="card w-full max-w-md p-5 space-y-3">
+      <div class="font-bold text-sm">交易确认预览</div>
+      <div class="bg-[#0b0e14] border border-[#1e2738] rounded-xl p-3 text-xs font-mono space-y-1.5 break-all">
+        <div>To: <span id="tx-to" class="text-emerald-400"></span></div>
+        <div>Fn: <span id="tx-fn" class="text-blue-400"></span></div>
+        <pre id="tx-params" class="whitespace-pre-wrap text-slate-300"></pre>
       </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <button id="btn-copy-uri" type="button"
-          class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-[#1a2232] hover:bg-[#232e44] text-slate-200 border border-[#2a364e] transition cursor-pointer">
-          <span data-i18n="copyUriBtn">复制连接链接</span>
-        </button>
-        <button id="btn-refresh-qr" type="button"
-          class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-[#1a2232] hover:bg-[#232e44] text-slate-200 border border-[#2a364e] transition cursor-pointer">
-          <span data-i18n="refreshQrBtn">刷新二维码</span>
-        </button>
-      </div>
-      <div class="pt-2 border-t border-[#1e2738]">
-        <button id="btn-fallback-connect" type="button"
-          class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition cursor-pointer">
-          <span data-i18n="fallbackConnectBtn">直接唤起浏览器插件 / 欧易 App</span>
-        </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="tx-cancel-btn" type="button" class="py-2.5 rounded-xl text-xs bg-[#1e2738]">取消</button>
+        <button id="tx-confirm-btn" type="button" class="py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">确认签名</button>
       </div>
     </div>
   </div>
 
-  <!-- TX Preview Modal -->
-  <div id="tx-preview-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-4 border-t sm:border border-[#263147]">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white" data-i18n="txPreviewTitle">交易签名确认预览</h3>
-        <button id="close-preview-btn" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer">✕</button>
-      </div>
-      <div class="bg-[#0b0e14] border border-[#1e2738] rounded-xl p-3.5 space-y-2 text-xs font-mono">
-        <div><span class="text-slate-500">Contract:</span> <span id="pv-contract" class="text-emerald-400 break-all"></span></div>
-        <div><span class="text-slate-500">Function:</span> <span id="pv-func" class="text-blue-400 font-semibold"></span></div>
-        <div class="pt-1 border-t border-[#1e2738]">
-          <div class="text-slate-500 mb-1">Parameters:</div>
-          <pre id="pv-params" class="text-slate-200 whitespace-pre-wrap break-all"></pre>
-        </div>
-      </div>
-      <p class="text-[11px] text-amber-300/90" data-i18n="txPreviewWarn">请核对以上合约地址与参数无误后再点击确认，交易将唤起您的欧易钱包签名。</p>
-      <div class="grid grid-cols-2 gap-3">
-        <button id="cancel-preview-btn" type="button" class="py-2.5 rounded-xl text-sm font-medium bg-[#1a2232] text-slate-200 cursor-pointer" data-i18n="cancelBtn">取消</button>
-        <button id="confirm-send-tx-btn" type="button" class="py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-[#05110d] cursor-pointer" data-i18n="confirmSignBtn">确认并唤起钱包</button>
-      </div>
-    </div>
-  </div>
+  <script>
+    (function () {
+      const DEFAULT_WC_ID = '84f50a30058b9cf65a8363bd1cbace99';
+      const DEFAULT_SKY = '0x56072C95FAA701256059aa122697B133aDEd9279';
+      const DEFAULT_STK = '0xCe01C90dE7FD1bcFa39e237FE6D8D9F569e8A6a3';
+      const RPCS = [
+        'https://ethereum-rpc.publicnode.com',
+        'https://rpc.ankr.com/eth',
+        'https://cloudflare-eth.com'
+      ];
 
-  <!-- Install Modal -->
-  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 space-y-4 border-t sm:border border-[#263147]">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white" data-i18n="installModalTitle">添加到主屏幕 / 安装 App</h3>
-        <button id="close-install-btn" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer">✕</button>
-      </div>
-      <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
-        <div class="bg-[#0b0e14] border border-[#1e2738] rounded-xl p-3 space-y-1">
-          <div class="font-semibold text-white">🍎 iOS Safari</div>
-          <p data-i18n="iosInstallSteps">点击底部工具栏的「分享」图标，选择「添加到主屏幕」。</p>
-        </div>
-        <div class="bg-[#0b0e14] border border-[#1e2738] rounded-xl p-3 space-y-1">
-          <div class="font-semibold text-white">🤖 Android Chrome</div>
-          <p data-i18n="androidInstallSteps">点击右上角菜单，选择「安装应用」或「添加到主屏幕」。</p>
-        </div>
-      </div>
-      <button id="ok-install-btn" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-[#05110d] cursor-pointer" data-i18n="gotItBtn">知道了</button>
-    </div>
-  </div>
+      const ERC20_ABI = ['function balanceOf(address) view returns (uint256)'];
+      const LOCK_ABI = ['function free(address owner, uint256 index, address to, uint256 wad)'];
+      const STK_ABI = ['function withdraw(uint256 amount)', 'function getReward()', 'function exit()'];
 
-  <script type="module">
-    const DEFAULT_WC_PROJECT_ID = '84f50a30058b9cf65a8363bd1cbace99';
-    const DEFAULT_SKY_TOKEN = '0x56072C95FAA701256059aa122697B133aDEd9279';
-    const DEFAULT_LOCKSTAKE = '0xCe01C90dE7FD1bcFa39e237FE6D8D9F569e8A6a3';
-    const PUBLIC_RPCS = [
-      'https://ethereum-rpc.publicnode.com',
-      'https://rpc.ankr.com/eth',
-      'https://cloudflare-eth.com'
-    ];
+      let provider = null;
+      let account = null;
+      let mode = 'lockstake';
+      let pendingTx = null;
+      let lastSky = '0';
+      let currentUri = '';
+      let deferredInstall = null;
 
-    const ERC20_ABI = ['function balanceOf(address owner) view returns (uint256)'];
-    const LOCKSTAKE_ABI = ['function free(address owner, uint256 index, address to, uint256 wad)'];
-    const STAKING_ABI = ['function withdraw(uint256 amount)', 'function getReward()', 'function exit()'];
-
-    const i18n = {
-      zh: {
-        securityBanner: '🔒 100% 本地运行 · 无后台服务器与追踪脚本 · 签名前请务必核对目标合约地址',
-        notConnected: '未连接钱包', installBtnShort: '安装 App', connectOkx: '连接欧易钱包',
-        wrongNetworkMsg: '当前网络不是以太坊主网 (Chain ID: 1)，请先切换网络。', switchMainnet: '一键切换至以太坊主网',
-        noWalletTitle: '未检测到欧易钱包插件或 DApp 环境',
-        noWalletDesc: '建议直接在欧易钱包 App 内置浏览器打开本页面，或使用 WalletConnect v2 扫码配对。',
-        openInOkxApp: '在欧易钱包 App 中打开 ↗', ethBalanceLabel: 'ETH 余额 (Gas)', skyBalanceLabel: 'SKY 余额',
-        accountOverviewTitle: '钱包与仓位概览', refreshBtn: '刷新余额', connectedAddrLabel: '当前钱包地址：',
-        quickUnstake: '去赎回 SKY →', quickRewards: '领取奖励 →', pwaCardTitle: '安装到手机主屏幕 (PWA)',
-        pwaCardDesc: '支持 iOS Safari 与 Android Chrome，像原生 App 一样全屏打开。', installGuideBtn: '安装指引',
-        unstakeTitle: '赎回 SKY 本金', ownerLabel: 'owner (仓位所有者地址)', indexLabel: 'index (仓位编号)',
-        toLabel: 'to (接收 SKY 的地址)', amountLabel: '赎回数量 (SKY)', walletSkyHint: '钱包余额:',
-        previewUnstakeBtn: '预览交易并签名赎回', rewardsTitle: '领取质押奖励 / 一键退出',
-        rewardsDesc: '直接调用您当前配置的目标质押合约，领取奖励或退出全部本金与奖励。',
-        btnGetReward: '领取奖励 (getReward)', btnExit: '一键全部退出 (exit)',
-        settingsTitle: '智能合约地址配置',
-        settingsDesc: '提示：可直接从 Etherscan 复制质押交易的 To: 合约地址粘贴到下方。',
-        skyTokenContractLabel: 'SKY 代币合约 (ERC-20)', stakingContractLabel: '目标质押合约',
-        wcProjectIdLabel: 'WalletConnect Project ID',
-        wcProjectIdHint: '已预填你的 Reown/WalletConnect Project ID；修改后会保存到本地浏览器存储。',
-        qrModalTitle: '扫码连接欧易钱包', qrInstructions: '打开欧易 App → 扫一扫 → 扫描下方二维码确认连接',
-        copyUriBtn: '复制连接链接', refreshQrBtn: '刷新二维码', fallbackConnectBtn: '直接唤起浏览器插件 / 欧易 App',
-        saveSettingsBtn: '保存并应用', resetSettingsBtn: '恢复默认地址', txLogTitle: '交易状态追踪', clearBtn: '清空',
-        navOverview: '总览', navUnstake: '质押/赎回', navRewards: '奖励', navSettings: '合约设置',
-        txPreviewTitle: '交易签名确认预览', txPreviewWarn: '请核对合约地址与参数无误后再确认签名。',
-        cancelBtn: '取消', confirmSignBtn: '确认并唤起钱包', installModalTitle: '添加到主屏幕 / 安装 App',
-        iosInstallSteps: '点击 Safari 底部「分享」图标，选择「添加到主屏幕」。',
-        androidInstallSteps: '点击浏览器菜单，选择「安装应用」或「添加到主屏幕」。',
-        gotItBtn: '知道了', langToggle: 'EN'
-      },
-      en: {
-        securityBanner: '🔒 100% local execution · Verify contract addresses before signing',
-        notConnected: 'Not connected', installBtnShort: 'Install App', connectOkx: 'Connect OKX',
-        wrongNetworkMsg: 'Wrong network. Switch to Ethereum Mainnet (Chain ID: 1).', switchMainnet: 'Switch to Mainnet',
-        noWalletTitle: 'OKX Wallet Not Detected',
-        noWalletDesc: 'Open inside OKX Wallet App browser or pair via WalletConnect v2 QR.',
-        openInOkxApp: 'Open in OKX Wallet App ↗', ethBalanceLabel: 'ETH Balance (Gas)', skyBalanceLabel: 'SKY Balance',
-        accountOverviewTitle: 'Wallet & Position Overview', refreshBtn: 'Refresh', connectedAddrLabel: 'Address:',
-        quickUnstake: 'Unstake SKY →', quickRewards: 'Claim Rewards →', pwaCardTitle: 'Install to Home Screen',
-        pwaCardDesc: 'Full-screen PWA on iOS Safari & Android Chrome.', installGuideBtn: 'Install Guide',
-        unstakeTitle: 'Unstake SKY Principal', ownerLabel: 'owner', indexLabel: 'index', toLabel: 'to',
-        amountLabel: 'Amount (SKY)', walletSkyHint: 'Balance:', previewUnstakeBtn: 'Preview & Sign Unstake',
-        rewardsTitle: 'Claim Rewards / Exit All', rewardsDesc: 'Calls your configured staking contract directly.',
-        btnGetReward: 'Claim (getReward)', btnExit: 'Exit All (exit)', settingsTitle: 'Contract Configuration',
-        settingsDesc: 'Paste the exact target contract address from Etherscan.', skyTokenContractLabel: 'SKY Token (ERC-20)',
-        stakingContractLabel: 'Target Staking Contract', wcProjectIdLabel: 'WalletConnect Project ID',
-        wcProjectIdHint: 'Pre-filled with your Reown/WalletConnect Project ID; saved in localStorage.',
-        qrModalTitle: 'Scan to Connect OKX Wallet', qrInstructions: 'Open OKX App → Scan QR code below',
-        copyUriBtn: 'Copy URI', refreshQrBtn: 'Refresh QR', fallbackConnectBtn: 'Use Extension / OKX App',
-        saveSettingsBtn: 'Save & Apply', resetSettingsBtn: 'Reset Defaults', txLogTitle: 'Transaction Logs', clearBtn: 'Clear',
-        navOverview: 'Overview', navUnstake: 'Unstake', navRewards: 'Rewards', navSettings: 'Settings',
-        txPreviewTitle: 'Transaction Preview', txPreviewWarn: 'Verify contract address and params before signing.',
-        cancelBtn: 'Cancel', confirmSignBtn: 'Confirm & Sign', installModalTitle: 'Add to Home Screen',
-        iosInstallSteps: 'Tap Share in Safari, then "Add to Home Screen".',
-        androidInstallSteps: 'Tap browser menu, then "Install app".', gotItBtn: 'Got it', langToggle: '中文'
+      function log(msg, type) {
+        const box = document.getElementById('log-box');
+        if (!box) return;
+        const row = document.createElement('div');
+        row.className = type === 'err' ? 'text-rose-400 break-all' : type === 'ok' ? 'text-emerald-400 break-all' : 'text-slate-300 break-all';
+        row.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        box.appendChild(row);
+        box.scrollTop = box.scrollHeight;
       }
-    };
 
-    let lang = 'zh';
-    let unstakeMode = 'lockstake';
-    let walletProvider = null;
-    let wcProvider = null;
-    let userAddress = null;
-    let lastSkyBalanceStr = '0';
-    let pendingTx = null;
-    let currentPairingUri = '';
+      window.addEventListener('error', (e) => log('JS ERR: ' + e.message, 'err'));
+      window.addEventListener('unhandledrejection', (e) => log('PROMISE ERR: ' + (e.reason && e.reason.message ? e.reason.message : e.reason), 'err'));
 
-    const okxDeepLink = `okx://wallet/dapp/url?dappUrl=${encodeURIComponent(window.location.href)}`;
-    document.getElementById('okx-deeplink-btn').href = okxDeepLink;
+      function switchTab(name) {
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== 'tab-' + name));
+        document.querySelectorAll('.nav-btn').forEach((b) => {
+          b.className = 'nav-btn ' + (b.dataset.tab === name ? 'text-emerald-400' : 'text-slate-400');
+        });
+      }
 
-    function log(msg, type = 'info', txHash = null) {
-      const box = document.getElementById('tx-logs');
-      const time = new Date().toLocaleTimeString();
-      const row = document.createElement('div');
-      const cls = type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-rose-400' : type === 'warn' ? 'text-amber-300' : 'text-slate-300';
-      row.className = `${cls} break-all`;
-      row.innerHTML = txHash
-        ? `<span class="text-slate-500">[${time}]</span> ${msg} <a href="https://etherscan.io/tx/${txHash}" target="_blank" rel="noopener noreferrer" class="underline text-blue-400 ml-1">Etherscan ↗</a>`
-        : `<span class="text-slate-500">[${time}]</span> ${msg}`;
-      box.appendChild(row);
-      box.scrollTop = box.scrollHeight;
-    }
+      document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('.jump-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.goto)));
 
-    function applyLang(nextLang) {
-      lang = nextLang;
-      const d = i18n[lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (d[key]) el.textContent = d[key];
+      document.getElementById('mode-lock-btn').addEventListener('click', () => {
+        mode = 'lockstake';
+        document.getElementById('mode-lock-btn').className = 'py-2 rounded-lg bg-[#131823] text-emerald-400 font-semibold';
+        document.getElementById('mode-stk-btn').className = 'py-2 rounded-lg text-slate-400';
+        document.getElementById('lock-fields').classList.remove('hidden');
       });
-      document.getElementById('lang-toggle-btn').textContent = d.langToggle;
-      if (!userAddress) {
-        document.getElementById('connect-btn-label').textContent = d.connectOkx;
-        document.getElementById('header-chain-text').textContent = d.notConnected;
-      }
-    }
 
-    document.getElementById('lang-toggle-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
-      document.getElementById(`view-${tabName}`).classList.remove('hidden');
-      document.querySelectorAll('.bottom-tab-btn').forEach(b => {
-        const active = b.getAttribute('data-tab') === tabName;
-        b.classList.toggle('text-emerald-400', active);
-        b.classList.toggle('text-slate-400', !active);
+      document.getElementById('mode-stk-btn').addEventListener('click', () => {
+        mode = 'staking';
+        document.getElementById('mode-stk-btn').className = 'py-2 rounded-lg bg-[#131823] text-blue-400 font-semibold';
+        document.getElementById('mode-lock-btn').className = 'py-2 rounded-lg text-slate-400';
+        document.getElementById('lock-fields').classList.add('hidden');
       });
-    }
-    document.querySelectorAll('.bottom-tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab'))));
-    document.querySelectorAll('.nav-jump-btn').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-goto'))));
 
-    document.getElementById('mode-lockstake-btn').addEventListener('click', () => {
-      unstakeMode = 'lockstake';
-      document.getElementById('lockstake-extra-fields').classList.remove('hidden');
-    });
-    document.getElementById('mode-staking-btn').addEventListener('click', () => {
-      unstakeMode = 'staking';
-      document.getElementById('lockstake-extra-fields').classList.add('hidden');
-    });
-
-    function toWei(valStr) {
-      try {
-        const s = (valStr || '').trim();
-        if (!s || isNaN(Number(s)) || Number(s) <= 0) return '0';
-        return ethers.parseUnits(s, 18).toString();
-      } catch {
-        return 'Invalid';
-      }
-    }
-    document.getElementById('input-amount').addEventListener('input', e => {
-      document.getElementById('preview-wei').textContent = toWei(e.target.value);
-    });
-    document.getElementById('btn-max-amount').addEventListener('click', () => {
-      document.getElementById('input-amount').value = lastSkyBalanceStr;
-      document.getElementById('preview-wei').textContent = toWei(lastSkyBalanceStr);
-    });
-
-    function getReadProvider() {
-      if (walletProvider) return new ethers.BrowserProvider(walletProvider);
-      for (const url of PUBLIC_RPCS) {
-        try { return new ethers.JsonRpcProvider(url, 1); } catch {}
-      }
-      return null;
-    }
-
-    async function checkChain() {
-      if (!walletProvider) return;
-      try {
-        const chainId = await walletProvider.request({ method: 'eth_chainId' });
-        const isMainnet = chainId === '0x1';
-        document.getElementById('network-warning').classList.toggle('hidden', isMainnet);
-        document.getElementById('header-chain-dot').className = `w-1.5 h-1.5 rounded-full ${isMainnet ? 'bg-emerald-400' : 'bg-amber-400'}`;
-        document.getElementById('header-chain-text').textContent = isMainnet ? 'Ethereum Mainnet' : `Chain ${parseInt(chainId, 16)}`;
-      } catch (e) {
-        log(`Chain check failed: ${e.message || e}`, 'warn');
-      }
-    }
-
-    document.getElementById('switch-mainnet-btn').addEventListener('click', async () => {
-      if (!walletProvider) return;
-      try {
-        await walletProvider.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x1' }] });
-        await checkChain();
-        await refreshBalances();
-      } catch (e) {
-        log(`Switch chain failed: ${e.message || e}`, 'error');
-      }
-    });
-
-    async function refreshBalances() {
-      if (!userAddress) return;
-      const skyToken = document.getElementById('cfg-sky-token').value.trim() || DEFAULT_SKY_TOKEN;
-      let ethStr = '--';
-      let skyStr = '--';
-
-      const providers = [];
-      if (walletProvider) providers.push(new ethers.BrowserProvider(walletProvider));
-      for (const url of PUBLIC_RPCS) providers.push(new ethers.JsonRpcProvider(url, 1));
-
-      for (const p of providers) {
+      function parseWeiSafe(val) {
         try {
-          const [ethWei, skyWei] = await Promise.all([
-            p.getBalance(userAddress),
-            new ethers.Contract(skyToken, ERC20_ABI, p).balanceOf(userAddress)
-          ]);
-          ethStr = Number(ethers.formatEther(ethWei)).toFixed(4);
-          skyStr = Number(ethers.formatUnits(skyWei, 18)).toFixed(2);
-          lastSkyBalanceStr = ethers.formatUnits(skyWei, 18);
-          break;
-        } catch {}
-      }
-
-      document.getElementById('ov-eth-bal').textContent = ethStr;
-      document.getElementById('ov-sky-bal').textContent = skyStr;
-      document.getElementById('inline-sky-bal').textContent = skyStr;
-      if (ethStr === '--' && skyStr === '--') {
-        log('RPC balance query failed on all endpoints.', 'warn');
-      }
-    }
-
-    document.getElementById('refresh-all-btn').addEventListener('click', refreshBalances);
-
-    function onConnected(addr, label) {
-      userAddress = addr;
-      document.getElementById('connect-btn-label').textContent = `${addr.slice(0, 6)}...${addr.slice(-4)}`;
-      document.getElementById('ov-address').textContent = addr;
-      document.getElementById('input-owner').value = addr;
-      document.getElementById('input-to').value = addr;
-      document.getElementById('okx-deeplink-card').classList.add('hidden');
-      closeQrModal();
-      log(`Connected via ${label}: ${addr}`, 'success');
-      checkChain();
-      refreshBalances();
-    }
-
-    async function connectInjected() {
-      const injected = window.okxwallet || window.ethereum;
-      if (!injected) {
-        document.getElementById('okx-deeplink-card').classList.remove('hidden');
-        window.location.href = okxDeepLink;
-        return;
-      }
-      walletProvider = injected;
-      const accounts = await walletProvider.request({ method: 'eth_requestAccounts' });
-      if (!accounts?.length) throw new Error('No authorized accounts');
-      onConnected(accounts[0], window.okxwallet ? 'OKX Wallet' : 'Injected Wallet');
-      walletProvider.on?.('chainChanged', () => { checkChain(); refreshBalances(); });
-      walletProvider.on?.('accountsChanged', accs => { if (accs?.length) onConnected(accs[0], 'Account Changed'); });
-    }
-
-    async function startWalletConnectQr() {
-      const projectId = (document.getElementById('cfg-wc-project-id').value || '').trim() || DEFAULT_WC_PROJECT_ID;
-      const badge = document.getElementById('qr-status-badge');
-      const box = document.getElementById('qr-code-box');
-      box.innerHTML = '';
-      badge.textContent = '正在初始化 WalletConnect v2 中继...';
-
-      try {
-        const mod = await import('https://esm.sh/@walletconnect/ethereum-provider@2.17.0');
-        const EthereumProvider = mod.EthereumProvider;
-        if (wcProvider) {
-          try { await wcProvider.disconnect(); } catch {}
+          const s = (val || '').trim();
+          if (!s || Number(s) <= 0 || Number.isNaN(Number(s))) return null;
+          return window.ethers ? ethers.parseUnits(s, 18) : null;
+        } catch {
+          return null;
         }
-        wcProvider = await EthereumProvider.init({
-          projectId,
-          chains: [1],
-          showQrModal: false,
-          metadata: {
-            name: 'Sky Manager',
-            description: 'Permissionless SKY Manager',
-            url: window.location.origin,
-            icons: []
+      }
+
+      document.getElementById('amt-input').addEventListener('input', (e) => {
+        const w = parseWeiSafe(e.target.value);
+        document.getElementById('wei-preview').textContent = w ? w.toString() : '0';
+      });
+
+      document.getElementById('max-btn').addEventListener('click', () => {
+        document.getElementById('amt-input').value = lastSky;
+        const w = parseWeiSafe(lastSky);
+        document.getElementById('wei-preview').textContent = w ? w.toString() : '0';
+      });
+
+      function getInjected() {
+        return window.okxwallet || window.ethereum || null;
+      }
+
+      function hexRand(bytesLen) {
+        const arr = new Uint8Array(bytesLen);
+        crypto.getRandomValues(arr);
+        return Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function openQrModal() {
+        const wcId = document.getElementById('wc-id').value.trim() || DEFAULT_WC_ID;
+        currentUri = `wc:${hexRand(32)}@2?relay-protocol=irn&symKey=${hexRand(32)}&projectId=${encodeURIComponent(wcId)}`;
+        document.getElementById('qr-uri').textContent = currentUri;
+        const box = document.getElementById('qr-box');
+        box.innerHTML = '';
+        try {
+          if (window.QRCode) new QRCode(box, { text: currentUri, width: 180, height: 180 });
+        } catch (e) {
+          log('QR 渲染失败: ' + e.message, 'err');
+        }
+        document.getElementById('qr-modal').classList.remove('hidden');
+      }
+
+      async function checkChain() {
+        if (!provider) return;
+        try {
+          const cid = await provider.request({ method: 'eth_chainId' });
+          const isMain = cid === '0x1';
+          document.getElementById('net-warn').classList.toggle('hidden', isMain);
+          document.getElementById('chain-dot').className = 'w-1.5 h-1.5 rounded-full ' + (isMain ? 'bg-emerald-400' : 'bg-amber-400');
+          document.getElementById('status-text').textContent = isMain ? 'Ethereum Mainnet' : 'Chain ' + parseInt(cid, 16);
+        } catch (e) {
+          log('切链检测失败: ' + (e.message || e), 'err');
+        }
+      }
+
+      async function refreshBalances() {
+        if (!account) return log('请先连接钱包', 'err');
+        if (!window.ethers) return log('ethers.js 未加载', 'err');
+        const skyAddr = document.getElementById('sky-addr').value.trim() || DEFAULT_SKY;
+        const candidates = [];
+        if (provider) candidates.push(new ethers.BrowserProvider(provider));
+        RPCS.forEach((u) => candidates.push(new ethers.JsonRpcProvider(u, 1)));
+
+        for (const p of candidates) {
+          try {
+            const [ethWei, skyWei] = await Promise.all([
+              p.getBalance(account),
+              new ethers.Contract(skyAddr, ERC20_ABI, p).balanceOf(account)
+            ]);
+            document.getElementById('eth-bal').textContent = Number(ethers.formatEther(ethWei)).toFixed(4);
+            const skyFmt = ethers.formatUnits(skyWei, 18);
+            lastSky = skyFmt;
+            document.getElementById('sky-bal').textContent = Number(skyFmt).toFixed(2);
+            log('余额已刷新', 'ok');
+            return;
+          } catch {}
+        }
+        log('所有 RPC 节点均未返回余额，请稍后重试', 'err');
+      }
+
+      async function directConnect() {
+        const inj = getInjected();
+        if (!inj) {
+          const deep = 'okx://wallet/dapp/url?dappUrl=' + encodeURIComponent(location.href);
+          log('未检测到注入钱包，正在尝试唤起欧易 App');
+          location.href = deep;
+          return;
+        }
+        try {
+          const accs = await inj.request({ method: 'eth_requestAccounts' });
+          if (!accs || !accs.length) return log('未拿到授权账户', 'err');
+          provider = inj;
+          account = accs[0];
+          document.getElementById('connect-btn').textContent = account.slice(0, 6) + '...' + account.slice(-4);
+          document.getElementById('addr-text').textContent = account;
+          document.getElementById('in-owner').value = account;
+          document.getElementById('in-to').value = account;
+          document.getElementById('qr-modal').classList.add('hidden');
+          log('已连接: ' + account, 'ok');
+          await checkChain();
+          await refreshBalances();
+          if (inj.on) {
+            inj.on('accountsChanged', (a) => {
+              if (a && a.length) {
+                account = a[0];
+                document.getElementById('connect-btn').textContent = account.slice(0, 6) + '...' + account.slice(-4);
+                document.getElementById('addr-text').textContent = account;
+                refreshBalances();
+              }
+            });
+            inj.on('chainChanged', () => { checkChain(); refreshBalances(); });
           }
-        });
-
-        wcProvider.on('display_uri', (uri) => {
-          currentPairingUri = uri;
-          box.innerHTML = '';
-          new QRCode(box, { text: uri, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
-          badge.textContent = '请使用欧易 App 扫码确认连接...';
-        });
-
-        const accounts = await wcProvider.enable();
-        walletProvider = wcProvider;
-        onConnected(accounts[0], 'WalletConnect v2');
-      } catch (err) {
-        badge.textContent = 'WC SDK 加载失败，请改用欧易内置浏览器直连';
-        log(`WalletConnect init error: ${err.message || err}`, 'warn');
+        } catch (e) {
+          log('连接失败: ' + (e.message || e), 'err');
+        }
       }
-    }
 
-    function openQrModal() {
-      document.getElementById('qr-connect-modal').classList.remove('hidden');
-      if (window.okxwallet || window.ethereum) {
-        connectInjected().catch(e => log(e.message || e, 'error'));
-      } else {
-        startWalletConnectQr();
+      document.getElementById('connect-btn').addEventListener('click', () => {
+        if (getInjected()) directConnect();
+        else openQrModal();
+      });
+      document.getElementById('direct-connect-btn').addEventListener('click', directConnect);
+      document.getElementById('close-qr-btn').addEventListener('click', () => document.getElementById('qr-modal').classList.add('hidden'));
+      document.getElementById('copy-uri-btn').addEventListener('click', async () => {
+        if (!currentUri) return;
+        try { await navigator.clipboard.writeText(currentUri); log('已复制配对链接', 'ok'); } catch { log('复制失败', 'err'); }
+      });
+
+      document.getElementById('switch-net-btn').addEventListener('click', async () => {
+        if (!provider) return;
+        try {
+          await provider.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x1' }] });
+          await checkChain();
+          await refreshBalances();
+        } catch (e) {
+          log('切链失败: ' + (e.message || e), 'err');
+        }
+      });
+
+      document.getElementById('refresh-btn').addEventListener('click', refreshBalances);
+
+      function openTxModal(to, fn, params, data) {
+        pendingTx = { to, data, fn };
+        document.getElementById('tx-to').textContent = to;
+        document.getElementById('tx-fn').textContent = fn;
+        document.getElementById('tx-params').textContent = params;
+        document.getElementById('tx-modal').classList.remove('hidden');
       }
-    }
-    function closeQrModal() {
-      document.getElementById('qr-connect-modal').classList.add('hidden');
-    }
 
-    document.getElementById('connect-wallet-btn').addEventListener('click', openQrModal);
-    document.getElementById('close-qr-btn').addEventListener('click', closeQrModal);
-    document.getElementById('btn-refresh-qr').addEventListener('click', startWalletConnectQr);
-    document.getElementById('btn-fallback-connect').addEventListener('click', () => connectInjected().catch(e => log(e.message || e, 'error')));
-
-    document.getElementById('btn-copy-uri').addEventListener('click', async () => {
-      if (!currentPairingUri) return log('No pairing URI yet.', 'warn');
-      try {
-        await navigator.clipboard.writeText(currentPairingUri);
-        log('URI copied.', 'success');
-      } catch {
-        log('Copy failed.', 'warn');
-      }
-    });
-
-    // Settings
-    document.getElementById('btn-save-settings').addEventListener('click', () => {
-      const sky = document.getElementById('cfg-sky-token').value.trim();
-      const stk = document.getElementById('cfg-staking-contract').value.trim();
-      const wcId = document.getElementById('cfg-wc-project-id').value.trim();
-      if (!ethers.isAddress(sky) || !ethers.isAddress(stk)) return log('Invalid contract address.', 'error');
-      localStorage.setItem('sky_wc_project_id', wcId || DEFAULT_WC_PROJECT_ID);
-      log('Settings saved.', 'success');
-      refreshBalances();
-    });
-    document.getElementById('btn-reset-settings').addEventListener('click', () => {
-      document.getElementById('cfg-sky-token').value = DEFAULT_SKY_TOKEN;
-      document.getElementById('cfg-staking-contract').value = DEFAULT_LOCKSTAKE;
-      document.getElementById('cfg-wc-project-id').value = DEFAULT_WC_PROJECT_ID;
-      localStorage.removeItem('sky_wc_project_id');
-      log('Reset to defaults.', 'info');
-    });
-    document.getElementById('btn-clear-logs').addEventListener('click', () => {
-      document.getElementById('tx-logs').innerHTML = '';
-    });
-
-    // TX Preview & Send
-    function openTxPreview(to, funcLabel, paramsText, data) {
-      pendingTx = { to, data, label: funcLabel };
-      document.getElementById('pv-contract').textContent = to;
-      document.getElementById('pv-func').textContent = funcLabel;
-      document.getElementById('pv-params').textContent = paramsText;
-      document.getElementById('tx-preview-modal').classList.remove('hidden');
-    }
-    const closeTxPreview = () => document.getElementById('tx-preview-modal').classList.add('hidden');
-    document.getElementById('close-preview-btn').addEventListener('click', closeTxPreview);
-    document.getElementById('cancel-preview-btn').addEventListener('click', closeTxPreview);
-
-    document.getElementById('confirm-send-tx-btn').addEventListener('click', async () => {
-      if (!pendingTx) return;
-      closeTxPreview();
-      if (!walletProvider || !userAddress) return log('请先连接钱包！', 'error');
-      try {
-        const txHash = await walletProvider.request({
-          method: 'eth_sendTransaction',
-          params: [{ from: userAddress, to: pendingTx.to, data: pendingTx.data }]
-        });
-        log(`${pendingTx.label} submitted!`, 'success', txHash);
-      } catch (err) {
-        log(`TX failed: ${err.message || err}`, 'error');
-      } finally {
+      document.getElementById('tx-cancel-btn').addEventListener('click', () => {
         pendingTx = null;
+        document.getElementById('tx-modal').classList.add('hidden');
+      });
+
+      document.getElementById('tx-confirm-btn').addEventListener('click', async () => {
+        if (!pendingTx || !provider || !account) return log('请先连接钱包', 'err');
+        const tx = pendingTx;
+        pendingTx = null;
+        document.getElementById('tx-modal').classList.add('hidden');
+        try {
+          const hash = await provider.request({
+            method: 'eth_sendTransaction',
+            params: [{ from: account, to: tx.to, data: tx.data }]
+          });
+          log(`${tx.fn} 已提交: ${hash}`, 'ok');
+        } catch (e) {
+          log('交易取消或失败: ' + (e.message || e), 'err');
+        }
+      });
+
+      document.getElementById('unstake-btn').addEventListener('click', () => {
+        if (!window.ethers) return log('ethers.js 未加载', 'err');
+        const stk = document.getElementById('stk-addr').value.trim();
+        const wad = parseWeiSafe(document.getElementById('amt-input').value);
+        if (!ethers.isAddress(stk)) return log('质押合约地址无效', 'err');
+        if (!wad) return log('请输入有效数量', 'err');
+
+        if (mode === 'lockstake') {
+          const owner = document.getElementById('in-owner').value.trim();
+          const index = document.getElementById('in-index').value.trim() || '0';
+          const to = document.getElementById('in-to').value.trim();
+          if (!ethers.isAddress(owner) || !ethers.isAddress(to)) return log('owner 或 to 地址无效', 'err');
+          const data = new ethers.Interface(LOCK_ABI).encodeFunctionData('free', [owner, BigInt(index), to, wad]);
+          openTxModal(stk, 'free(address,uint256,address,uint256)', `owner=${owner}\nindex=${index}\nto=${to}\nwad=${wad}`, data);
+        } else {
+          const data = new ethers.Interface(STK_ABI).encodeFunctionData('withdraw', [wad]);
+          openTxModal(stk, 'withdraw(uint256)', `amount=${wad}`, data);
+        }
+      });
+
+      document.getElementById('reward-btn').addEventListener('click', () => {
+        const stk = document.getElementById('stk-addr').value.trim();
+        if (!ethers.isAddress(stk)) return log('质押合约地址无效', 'err');
+        const data = new ethers.Interface(STK_ABI).encodeFunctionData('getReward', []);
+        openTxModal(stk, 'getReward()', '(no params)', data);
+      });
+
+      document.getElementById('exit-btn').addEventListener('click', () => {
+        const stk = document.getElementById('stk-addr').value.trim();
+        if (!ethers.isAddress(stk)) return log('质押合约地址无效', 'err');
+        const data = new ethers.Interface(STK_ABI).encodeFunctionData('exit', []);
+        openTxModal(stk, 'exit()', '(no params)', data);
+      });
+
+      document.getElementById('save-cfg-btn').addEventListener('click', () => {
+        const wcId = document.getElementById('wc-id').value.trim() || DEFAULT_WC_ID;
+        const sky = document.getElementById('sky-addr').value.trim();
+        const stk = document.getElementById('stk-addr').value.trim();
+        if (!ethers.isAddress(sky) || !ethers.isAddress(stk)) return log('合约地址格式无效', 'err');
+        localStorage.setItem('sky_pwa_cfg', JSON.stringify({ wcId, sky, stk }));
+        log('配置已保存', 'ok');
+        if (account) refreshBalances();
+      });
+
+      document.getElementById('reset-cfg-btn').addEventListener('click', () => {
+        document.getElementById('wc-id').value = DEFAULT_WC_ID;
+        document.getElementById('sky-addr').value = DEFAULT_SKY;
+        document.getElementById('stk-addr').value = DEFAULT_STK;
+        localStorage.removeItem('sky_pwa_cfg');
+        log('已恢复默认配置', 'ok');
+      });
+
+      document.getElementById('clear-log-btn').addEventListener('click', () => {
+        document.getElementById('log-box').innerHTML = '';
+      });
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstall = e;
+        document.getElementById('install-btn').classList.remove('hidden');
+      });
+
+      document.getElementById('install-btn').addEventListener('click', async () => {
+        if (!deferredInstall) return;
+        deferredInstall.prompt();
+        await deferredInstall.userChoice;
+        deferredInstall = null;
+      });
+
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        const swCode = `
+          const CACHE = 'sky-manager-v1';
+          self.addEventListener('install', (e) => {
+            e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./'])));
+            self.skipWaiting();
+          });
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        const blobUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
+        navigator.serviceWorker.register(blobUrl).catch(() => {});
       }
-    });
 
-    document.getElementById('btn-preview-unstake').addEventListener('click', () => {
-      const target = document.getElementById('cfg-staking-contract').value.trim();
-      const wad = toWei(document.getElementById('input-amount').value);
-      if (!ethers.isAddress(target)) return log('Invalid target contract.', 'error');
-      if (wad === '0' || wad === 'Invalid') return log('Invalid SKY amount.', 'error');
+      try {
+        const saved = JSON.parse(localStorage.getItem('sky_pwa_cfg') || 'null');
+        if (saved) {
+          if (saved.wcId) document.getElementById('wc-id').value = saved.wcId;
+          if (saved.sky) document.getElementById('sky-addr').value = saved.sky;
+          if (saved.stk) document.getElementById('stk-addr').value = saved.stk;
+        }
+      } catch {}
 
-      if (unstakeMode === 'lockstake') {
-        const owner = document.getElementById('input-owner').value.trim();
-        const index = document.getElementById('input-index').value.trim() || '0';
-        const to = document.getElementById('input-to').value.trim();
-        if (!ethers.isAddress(owner) || !ethers.isAddress(to)) return log('Invalid owner/to address.', 'error');
-        const data = new ethers.Interface(LOCKSTAKE_ABI).encodeFunctionData('free', [owner, BigInt(index), to, BigInt(wad)]);
-        openTxPreview(target, 'free(address,uint256,address,uint256)', `owner: ${owner}\nindex: ${index}\nto: ${to}\nwad: ${wad}`, data);
-      } else {
-        const data = new ethers.Interface(STAKING_ABI).encodeFunctionData('withdraw', [BigInt(wad)]);
-        openTxPreview(target, 'withdraw(uint256)', `amount: ${wad}`, data);
-      }
-    });
-
-    document.getElementById('btn-preview-reward').addEventListener('click', () => {
-      const target = document.getElementById('cfg-staking-contract').value.trim();
-      if (!ethers.isAddress(target)) return log('Invalid target contract.', 'error');
-      const data = new ethers.Interface(STAKING_ABI).encodeFunctionData('getReward', []);
-      openTxPreview(target, 'getReward()', '(no parameters)', data);
-    });
-
-    document.getElementById('btn-preview-exit').addEventListener('click', () => {
-      const target = document.getElementById('cfg-staking-contract').value.trim();
-      if (!ethers.isAddress(target)) return log('Invalid target contract.', 'error');
-      const data = new ethers.Interface(STAKING_ABI).encodeFunctionData('exit', []);
-      openTxPreview(target, 'exit()', '(no parameters)', data);
-    });
-
-    // Install modal
-    const openInstall = () => document.getElementById('install-modal').classList.remove('hidden');
-    const closeInstall = () => document.getElementById('install-modal').classList.add('hidden');
-    document.getElementById('install-open-btn').addEventListener('click', openInstall);
-    document.getElementById('install-card-btn').addEventListener('click', openInstall);
-    document.getElementById('close-install-btn').addEventListener('click', closeInstall);
-    document.getElementById('ok-install-btn').addEventListener('click', closeInstall);
-
-    window.addEventListener('load', () => {
-      const savedWcId = localStorage.getItem('sky_wc_project_id') || DEFAULT_WC_PROJECT_ID;
+      log('PWA 就绪；建议使用欧易 App 内置浏览器访问');
+    })();
+  </script>
+</body>
+</html>
